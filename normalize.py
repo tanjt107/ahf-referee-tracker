@@ -10,7 +10,7 @@ import unicodedata
 from collections import defaultdict
 from typing import Any
 
-from common import ascii_key, classify_comp, clean
+from common import ascii_key, classify_comp, clean, load_referees
 
 
 def parse_referees(raw_entries: list[str]) -> list[tuple[str, str]]:
@@ -50,22 +50,26 @@ def resolve_referee_name(
         return exact
 
     raw_toks = _name_tokens(raw_name)
+    fallback = " ".join(w.title() if w.isupper() and len(w) > 1 else w for w in raw_name.split())
     if len(raw_toks) < 2 or not candidates:
-        return raw_name
+        return fallback
 
     scored: list[tuple[float, str]] = []
     for canon, ctoks in candidates:
+        short, long_t = (raw_toks, ctoks) if len(raw_toks) <= len(ctoks) else (ctoks, raw_toks)
+        if len(short) < 2:
+            continue
         used, scores = set(), []
-        for rt in raw_toks:
+        for rt in short:
             best_i, best_r = max(
-                ((i, 1.0 if rt == ct else difflib.SequenceMatcher(None, rt, ct).ratio()) for i, ct in enumerate(ctoks) if i not in used),
+                ((i, 1.0 if rt == ct else difflib.SequenceMatcher(None, rt, ct).ratio()) for i, ct in enumerate(long_t) if i not in used),
                 key=lambda x: x[1], default=(-1, 0.0),
             )
             if best_r < 0.78:
                 break
             used.add(best_i)
             scores.append(best_r)
-        if len(scores) == len(raw_toks):
+        if len(scores) == len(short):
             scored.append((sum(scores) / len(scores), canon))
 
     if scored:
@@ -74,17 +78,18 @@ def resolve_referee_name(
         if best[0] >= 0.85 and ((best[0] == 1.0 and runner_up < 1.0) or (best[0] - runner_up) >= 0.06):
             auto_matched[f"{raw_name} ({country})"] = best[1]
             return best[1]
-    return raw_name
+    return fallback
 
 
 def rebuild_normalized(conn: sqlite3.Connection, cfg: dict[str, Any]) -> dict[str, Any]:
     ahf_map = {ascii_key(v): canon for canon, vs in cfg["ahf_members"].items() for v in [canon, *vs]}
     non_ahf = {ascii_key(v) for v in cfg["non_ahf_known"]}
     aliases = {clean(k).lower(): clean(v) for k, v in cfg.get("aliases", {}).items()}
-    profiles = {clean(k).lower(): v for k, v in cfg.get("referees", {}).items()}
+    ref_defs = load_referees(cfg)
+    profiles = {clean(k).lower(): v for k, v in ref_defs.items()}
 
     reg_by_country: dict[str, list[tuple[str, list[str]]]] = defaultdict(list)
-    for canon, prof in cfg.get("referees", {}).items():
+    for canon, prof in ref_defs.items():
         if prof.get("country"):
             reg_by_country[prof["country"]].append((canon, _name_tokens(canon)))
 

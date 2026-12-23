@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import re
 import sqlite3
+import zlib
 from datetime import date, timedelta
 from typing import Any
 
-from common import MIN_YEAR, classify_stage, clean, fetch_text, pool_map, scrape_match_pages, strip_tags
+from common import MIN_YEAR, classify_stage, clean, fetch, fetch_text, pool_map, scrape_match_pages, strip_tags
 
 IHF_BASE = "https://www.ihf.info"
 SKIP_KW = ("beach", "wheelchair", "africa", "asian-", "nachc", "north-america", "south-america", "central-america", "sca-", "sca--", "europe")
@@ -21,25 +22,24 @@ def discover_competitions(cfg: dict[str, Any]) -> list[tuple[str, str]]:
     trophies = sorted(set(re.findall(r'href="(/ihf-trophy/[^"/]+/\d+)"', home, re.I)))
     ok = lambda p: not any(k in p.lower() for k in SKIP_KW)
 
-    def _expand(url: str) -> list[str]:
-        try:
-            body = fetch_text(url)
-            return COMP_RE.findall(body) + [u.replace("\\/", "/") for u in re.findall(r'"comp_url"\s*:\s*"([^"]+)"', body)]
-        except Exception:
-            return []
+    def expand(urls: list[str]) -> None:
+        def _one(url: str) -> list[str]:
+            try:
+                body = fetch_text(url)
+                return COMP_RE.findall(body) + [u.replace("\\/", "/") for u in re.findall(r'"comp_url"\s*:\s*"([^"]+)"', body)]
+            except Exception:
+                return []
 
-    first_urls = (
+        for links in pool_map(_one, urls, workers=8):
+            discovered.update(l for l in links if ok(l))
+
+    discovered = {s for s in seeds if ok(s)} | set(cfg.get("ihf_extra_urls", []))
+    expand(
         [f"{IHF_BASE}{s}/history" for s in seeds if ok(s) or "nations-trophy" in s.lower()]
         + [f"{IHF_BASE}{t}{suf}" for t in trophies for suf in ("", "/map")]
     )
-    discovered = {s for s in seeds if ok(s)} | set(cfg.get("ihf_extra_urls", []))
-    for links in pool_map(_expand, first_urls, workers=8):
-        discovered.update(l for l in links if ok(l))
-
     # Second pass: expand /history on Youth & Junior IHF Trophies to pick up 2022-2025 editions
-    trophy_hist = [f"{IHF_BASE}{p}/history" for p in sorted(discovered) if "trophy" in p.lower()]
-    for links in pool_map(_expand, trophy_hist, workers=8):
-        discovered.update(l for l in links if ok(l))
+    expand([f"{IHF_BASE}{p}/history" for p in sorted(discovered) if "trophy" in p.lower()])
 
     max_year = date.today().year
     by_id = {
@@ -72,13 +72,60 @@ def parse_date_page(day_html: str, day_iso: str) -> list[dict[str, str]]:
     return cards
 
 
+def _parse_omr_pdf(pdf_bytes: bytes) -> list[str]:
+    """Extract Referee 1 & 2 from an IHF Official Match Report (OMR.PDF) using pure-Python ToUnicode decoding."""
+    streams = [pdf_bytes.decode("latin-1", errors="ignore")]
+    for m in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", pdf_bytes, re.S):
+        try:
+            streams.append(zlib.decompress(m.group(1)).decode("latin-1", errors="ignore"))
+        except Exception:
+            pass
+
+    cmap: dict[int, str] = {}
+    for s in streams:
+        for blk in re.findall(r"beginbfchar(.*?)endbfchar", s, re.S):
+            for src, dst in re.findall(r"<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>", blk):
+                cmap[int(src, 16)] = bytes.fromhex(dst).decode("utf-16-be", errors="ignore")
+        for blk in re.findall(r"beginbfrange(.*?)endbfrange", s, re.S):
+            for a, b, dst in re.findall(r"<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>", blk):
+                for code in range(int(a, 16), int(b, 16) + 1):
+                    cmap[code] = chr(int(dst, 16) + (code - int(a, 16)))
+
+    items: list[tuple[float, float, str]] = []
+    for s in streams[1:]:
+        for bt in re.findall(r"BT(.*?)ET", s, re.S):
+            if not (tm := re.search(r"([-\d.]+)\s+([-\d.]+)\s+Tm", bt)):
+                continue
+            txt = "".join("".join(cmap.get(int(hx[j:j + 4], 16), "") for j in range(0, len(hx), 4)) for hx in re.findall(r"<([0-9A-Fa-f]{4,})>", bt)).strip()
+            if txt:
+                items.append((float(tm.group(2)), float(tm.group(1)), txt))
+
+    y0 = max((y for y, _, t in items if y > 400 and t.lower().startswith("referees")), default=None)
+    y1 = min((y for y, _, t in items if y0 is not None and y > y0 + 5 and ("technical" in t.lower() or "ihf official" in t.lower())), default=None)
+    if y0 is None or y1 is None:
+        return []
+    box = sorted(((y, x, t) for y, x, t in items if y0 + 5 < y < y1 - 2 and not re.search(r"referees|signatures", t, re.I)), key=lambda it: (it[0], it[1]))
+    left = clean(" ".join(t for _, x, t in box if x < 390))
+    right = clean(" ".join(t for _, x, t in box if x >= 390))
+    chunks = [f"{left} {right}"] if (left and right and not re.search(r"\([A-Z]{2,3}\)\s*$", left)) else [left, right]
+    found = [clean(p) for ch in chunks for p in re.findall(r"([^()]+?\([A-Z]{2,3}\))", ch) if clean(re.sub(r"\([A-Z]{2,3}\)\s*$", "", p))]
+    return list(dict.fromkeys(found))
+
+
 def parse_ihf_html(page_html: str) -> list[str]:
-    """Extract all referees from <div class="bottomData">Referees: ...</div> without splitting hyphenated names."""
+    """Extract referees from <div class="bottomData">, falling back to the OMR.PDF match report if empty."""
     m = re.search(r'<div class="bottomData"[^>]*>(.*?)</div>', page_html, re.S | re.I)
     m_ref = re.search(r"Referees?\s*:\s*(.+)$", strip_tags(m.group(1)), re.I) if m else None
-    if not m_ref:
-        return []
-    return [p for part in re.split(r"(?<=\))\s*[-–]\s*", m_ref.group(1)) if re.search(r"\([A-Z]{2,3}\)\s*$", (p := clean(part).strip("-– ")))]
+    refs = [p for part in re.split(r"(?<=\))\s*[-–]\s*", m_ref.group(1)) if re.search(r"\([A-Z]{2,3}\)\s*$", (p := clean(part).strip("-– ")))] if m_ref else []
+    if refs:
+        return refs
+    if pdf_m := re.search(r'href="([^"]+OMR\.pdf[^"]*)"', page_html, re.I):
+        pdf_url = pdf_m.group(1) if pdf_m.group(1).startswith("http") else f"{IHF_BASE}{pdf_m.group(1)}"
+        try:
+            return _parse_omr_pdf(fetch(pdf_url)[1])
+        except Exception:
+            return []
+    return []
 
 
 def sync_ihf(conn: sqlite3.Connection, cfg: dict[str, Any], force_full: bool = False) -> None:

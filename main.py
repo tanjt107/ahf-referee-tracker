@@ -30,11 +30,11 @@ def main() -> None:
             sync_ahf(conn, cfg, force_full=args.full)
             sync_ihf(conn, cfg, force_full=args.full)
         info = rebuild_normalized(conn, cfg)
-        html_path, active_comps, empty_comps = export_html(conn, cfg)
+        html_path, active_count, empty_count = export_html(conn, cfg)
         by_src = dict(conn.execute("SELECT c.source, COUNT(DISTINCT mr.event_id) FROM competitions c JOIN match_referees mr ON mr.competition_key = c.key GROUP BY c.source").fetchall())
         stages = dict(conn.execute("SELECT stage, COUNT(DISTINCT m.event_id) FROM matches m JOIN match_referees mr ON mr.event_id = m.event_id WHERE m.stage != '' GROUP BY m.stage").fetchall())
 
-    print(f"\nDone: {len(active_comps)} active indoor comps | AHF-refereed matches: {by_src} | {info['guest_refs']} guests filtered")
+    print(f"\nDone: {active_count} active indoor comps | AHF-refereed matches: {by_src} | {info['guest_refs']} guests filtered")
     print(f"Knockout stages: Final={stages.get('Final', 0)}, 3rd Place={stages.get('3rd Place', 0)}, Semi-Final={stages.get('Semi-Final', 0)}")
     print(f"Database  : {DB_PATH}\nDashboard : {html_path}")
     for tag, val in [("[WARNING] Unknown countries", info["unknown_countries"]), ("[INFO] Missing gender/level", info["missing_profiles"][:20])]:
@@ -42,8 +42,8 @@ def main() -> None:
             print(f"\n{tag} (update config.json): {val}")
     if info["auto_matched"]:
         print(f"\n[AUTO-MATCH] Matched {len(info['auto_matched'])} raw names to registered list.")
-    if empty_comps:
-        print(f"\n[INFO] {len(empty_comps)} comps had 0 AHF-refereed matches (hidden from matrix).")
+    if empty_count:
+        print(f"\n[INFO] {empty_count} comps had 0 AHF-refereed matches (hidden from dashboard).")
 
 
 if __name__ == "__main__":

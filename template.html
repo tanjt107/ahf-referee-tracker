@@ -3,55 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AHF Referee Championship Matrix</title>
+<title>AHF Referee Tracker</title>
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; background: #f8fafc; }
+  body { margin: 0; font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; background: #f8fafc; }
   .page { display: flex; flex-direction: column; height: 100vh; }
-  header, .bar, footer { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  header, .bar, .subbar { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 9px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   header, footer { justify-content: space-between; }
-  footer { border-bottom: 0; border-top: 1px solid #e2e8f0; font-size: 11.5px; color: #64748b; }
-  h1 { margin: 0; font-size: 16px; }
-  .meta, label { font-size: 12px; color: #64748b; }
-  label { display: inline-flex; align-items: center; gap: 6px; }
-  label.chk { cursor: pointer; user-select: none; color: #0f172a; }
-  input[type=date], .btn { height: 29px; border: 1px solid #cbd5e1; border-radius: 7px; padding: 0 9px; font: 12px inherit; background: #fff; color: #0f172a; }
+  .subbar { background: #f8fafc; padding: 7px 16px; }
+  footer { background: #fff; border-top: 1px solid #e2e8f0; padding: 7px 16px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 11.5px; color: #64748b; }
+  .head-l, .head-r { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 16px; letter-spacing: -.01em; }
+  .meta, label.fld { font-size: 12px; color: #64748b; }
+  label.fld { display: inline-flex; align-items: center; gap: 6px; }
+  .tabs { display: inline-flex; background: #f1f5f9; border-radius: 8px; padding: 3px; gap: 2px; }
+  .tab { border: 0; background: transparent; padding: 5px 13px; border-radius: 6px; font: 600 12.5px inherit; color: #475569; cursor: pointer; }
+  .tab:hover { color: #0f172a; }
+  .tab.on { background: #fff; color: #0f172a; box-shadow: 0 1px 2px rgba(15,23,42,.08); }
+  .legend { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: #475569; }
+  input[type=search], input[type=date], .btn, .dd > summary { height: 30px; border: 1px solid #cbd5e1; border-radius: 7px; padding: 0 10px; font: 12px inherit; background: #fff; color: #0f172a; }
+  input[type=search] { width: 300px; max-width: 100%; }
+  input[type=search]:focus, input[type=date]:focus { outline: none; border-color: #0d9488; box-shadow: 0 0 0 2px rgba(13,148,136,.12); }
   .btn { font-weight: 600; cursor: pointer; }
-  .btn:hover { background: #f1f5f9; }
-  .wrap { flex: 1; overflow: auto; background: #fff; }
-  table { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; }
-  th, td { border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 5px 7px; white-space: nowrap; }
-  thead th { position: sticky; top: 0; z-index: 3; background: #f1f5f9; text-align: center; vertical-align: bottom; user-select: none; }
-  thead th[data-sort] { cursor: pointer; }
-  thead th[data-sort]:hover { background: #e2e8f0; }
-  thead tr.row-top th.grp { height: 26px; padding: 3px 6px; vertical-align: middle; font-size: 11.5px; border-bottom: 1px solid #cbd5e1; }
-  thead tr.row-sub th { top: 26px; font-size: 11px; padding: 4px 6px; border-bottom: 2px solid #cbd5e1; }
-  thead tr.row-top th[rowspan] { border-bottom: 2px solid #cbd5e1; }
-  .c-name { position: sticky; left: 0; z-index: 2; width: 205px; min-width: 205px; max-width: 205px; text-align: left; overflow: hidden; text-overflow: ellipsis; }
-  .c-country { position: sticky; left: 205px; z-index: 2; width: 125px; min-width: 125px; max-width: 125px; text-align: left; overflow: hidden; text-overflow: ellipsis; }
-  .c-gen { position: sticky; left: 330px; z-index: 2; width: 54px; min-width: 54px; text-align: center; }
-  .c-lvl { position: sticky; left: 384px; z-index: 2; width: 56px; min-width: 56px; text-align: center; border-right: 2px solid #cbd5e1; }
-  thead .c-name, thead .c-country, thead .c-gen, thead .c-lvl { z-index: 6; }
-  tbody .c-name, tbody .c-country, tbody .c-gen, tbody .c-lvl { background: #fff; }
-  tbody tr:nth-child(even) td { background: #fcfdff; }
-  tbody tr:hover td { background: #f0fdfa !important; }
-  .sum { text-align: center; min-width: 46px; font-variant-numeric: tabular-nums; }
-  .sum-tot { font-weight: 700; background: #f8fafc; }
-  .grp-end { border-right: 2px solid #cbd5e1; }
-  th.comp { min-width: 132px; max-width: 168px; white-space: normal; font-size: 11.5px; line-height: 1.25; border-top: 3px solid transparent; }
-  th.comp.src-IHF { border-top-color: #6366f1; }
-  th.comp.src-AHF { border-top-color: #10b981; }
-  th.comp.src-Trophy { border-top-color: #f97316; }
-  .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; margin-top: 4px; }
-  th.comp small.host { display: block; font-weight: 600; font-size: 10px; color: #475569; margin-top: 3px; }
-  th.comp small.dt { display: block; font-weight: 500; color: #94a3b8; font-size: 9.5px; font-variant-numeric: tabular-nums; margin-top: 1px; }
-  .arrow { font-size: 9.5px; color: #0f766e; margin-left: 2px; }
-  td.val { text-align: center; font-variant-numeric: tabular-nums; }
-  .cell { display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
-  .z { color: #cbd5e1; }
-  .n { display: inline-block; min-width: 22px; padding: 1px 6px; border-radius: 5px; font-weight: 700; font-size: 12px; color: #115e59; }
-  .n1 { background: #e6fffa; } .n2 { background: #ccfbf1; } .n3 { background: #99f6e4; } .n4 { background: #5eead4; color: #0f172a; } .n5 { background: #14b8a6; color: #fff; }
-  .tag { display: inline-block; padding: 1px 4px; border-radius: 4px; font-size: 9.5px; font-weight: 700; line-height: 1.2; }
+  .btn:hover, .dd > summary:hover { background: #f1f5f9; }
+  .btn-sm { height: 26px; padding: 0 9px; font-size: 11.5px; }
+  .dd { position: relative; }
+  .dd > summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+  .dd > summary::-webkit-details-marker { display: none; }
+  .dd > summary::after { content: "▾"; font-size: 10px; color: #64748b; }
+  .dd.filtered > summary { border-color: #0d9488; background: #f0fdfa; color: #115e59; font-weight: 600; }
+  .dd-menu { position: absolute; top: 34px; left: 0; z-index: 30; min-width: 160px; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; box-shadow: 0 8px 22px rgba(15,23,42,.12); padding: 6px; display: flex; flex-direction: column; gap: 2px; }
+  .dd-menu label { display: flex; align-items: center; gap: 7px; padding: 5px 7px; border-radius: 5px; font-size: 12.5px; cursor: pointer; user-select: none; white-space: nowrap; }
+  .dd-menu label:hover { background: #f1f5f9; }
+  .yr-pills { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+  .ypill { border: 1px solid #cbd5e1; background: #fff; color: #475569; border-radius: 99px; padding: 3px 10px; font: 600 11.5px inherit; cursor: pointer; }
+  .ypill:hover { background: #f1f5f9; color: #0f172a; }
+  .ypill.on { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .workspace { flex: 1; display: flex; min-height: 0; position: relative; }
+  .main { flex: 1; overflow: auto; min-width: 0; }
+  /* Tags & badges */
+  .tag { display: inline-block; padding: 1px 5px; border-radius: 4px; font-size: 10px; font-weight: 700; line-height: 1.3; }
   .t-F { background: #fef08a; color: #854d0e; border: 1px solid #eab308; }
   .t-3 { background: #fed7aa; color: #9a3412; border: 1px solid #f97316; }
   .t-SF { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
@@ -61,157 +52,525 @@
   .l-IHF { background: #e0e7ff; color: #3730a3; border: 1px solid #a5b4fc; }
   .l-AHF { background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; }
   .l-Trophy { background: #fff7ed; color: #9a3412; border: 1px solid #fdba74; }
-  .tr-Senior { background: #e2e8f0; color: #1e293b; }
-  .tr-Junior { background: #e0f2fe; color: #075985; }
-  .tr-Youth { background: #ccfbf1; color: #115e59; }
-  .tr-JrYth { background: #cffafe; color: #155e75; }
-  .tr-U16 { background: #fce7f3; color: #9d174d; }
-  th.sum-ihf { color: #3730a3; }
-  th.sum-ahf { color: #065f46; }
-  th.sum-tr { color: #9a3412; }
-  .legend { display: inline-flex; align-items: center; gap: 6px; }
-  .empty { padding: 36px; text-align: center; color: #64748b; }
+  .tr-Senior { background: #e2e8f0; color: #1e293b; } .tr-Junior { background: #e0f2fe; color: #075985; }
+  .tr-Youth { background: #ccfbf1; color: #115e59; } .tr-JrYth { background: #cffafe; color: #155e75; } .tr-U16 { background: #fce7f3; color: #9d174d; }
+  .n { display: inline-block; min-width: 24px; padding: 1px 6px; border-radius: 5px; font-weight: 700; font-size: 12px; color: #115e59; text-align: center; font-variant-numeric: tabular-nums; }
+  .n1 { background: #e6fffa; } .n2 { background: #ccfbf1; } .n3 { background: #99f6e4; } .n4 { background: #5eead4; color: #0f172a; } .n5 { background: #14b8a6; color: #fff; }
+  .z { color: #cbd5e1; } .dim { color: #94a3b8; } .star { color: #d97706; font-weight: 800; font-size: 11px; margin-left: 1px; } .arrow { font-size: 9.5px; color: #0f766e; margin-left: 2px; }
+  .ln { font-weight: 700; color: #0f172a; } .fn { font-weight: 400; color: #64748b; }
+  /* Shared table styles (By Couple & Compact Matrix) */
+  table.rtbl, table.mtbl { border-collapse: separate; border-spacing: 0; background: #fff; }
+  table.rtbl { width: 100%; }
+  table.mtbl { width: max-content; margin-right: 96px; }
+  .rtbl th, .rtbl td { border-bottom: 1px solid #e2e8f0; padding: 8px 12px; vertical-align: middle; }
+  .mtbl th, .mtbl td { border-bottom: 1px solid #eef2f6; padding: 4px 5px; vertical-align: middle; }
+  .rtbl thead th { position: sticky; top: 0; z-index: 4; background: #f8fafc; border-bottom: 2px solid #cbd5e1; font-size: 11.5px; color: #475569; text-align: left; user-select: none; white-space: nowrap; }
+  .mtbl thead { position: sticky; top: 0; z-index: 5; background: #f8fafc; }
+  .mtbl thead tr { background: #f8fafc; }
+  .mtbl thead th { background: transparent; border-bottom: 2px solid #cbd5e1; user-select: none; font-size: 11.5px; color: #475569; }
+  th[data-sort] { cursor: pointer; }
+  .rtbl thead th[data-sort]:hover { color: #0f172a; background: #f1f5f9; }
+  .mtbl thead th[data-sort]:hover { color: #0f766e; }
+  tbody tr[data-cp], tbody tr[data-jump-cp] { cursor: pointer; }
+  tbody tr[data-cp]:hover td, tbody tr[data-jump-cp]:hover td { background: #f0fdfa !important; }
+  tbody tr[data-cp].sel td { background: #ccfbf1 !important; }
+  .sort-link { font-weight: 600; color: #64748b; margin-left: 8px; padding: 1px 5px; border-radius: 4px; border: 1px solid #e2e8f0; background: #fff; font-size: 10.5px; cursor: pointer; }
+  .sort-link:hover, .sort-link.on { color: #0f766e; border-color: #99f6e4; background: #f0fdfa; }
+  .ref-cell { min-width: 235px; }
+  .ref-name { font-size: 12.5px; line-height: 1.35; }
+  .ref-sub { display: flex; align-items: center; gap: 5px; margin-top: 3px; font-size: 11.5px; color: #64748b; flex-wrap: wrap; }
+  .num-r { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  .dt-cell { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 12px; color: #475569; }
+  .pills-wrap { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .cpill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 99px; font-size: 11px; font-weight: 600; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; white-space: nowrap; }
+  .cpill.src-IHF { background: #eef2ff; border-color: #c7d2fe; color: #3730a3; }
+  .cpill.src-AHF { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+  .cpill.src-Trophy { background: #fff7ed; border-color: #fed7aa; color: #9a3412; }
+  .cpill .cnt { opacity: .8; font-variant-numeric: tabular-nums; }
+  .cpill .tag { padding: 0 4px; font-size: 9.5px; }
+  .more-btn { border: 1px dashed #cbd5e1; background: #fff; color: #475569; border-radius: 99px; padding: 2px 8px; font: 600 11px inherit; cursor: pointer; }
+  .more-btn:hover { border-color: #0d9488; color: #0f766e; background: #f0fdfa; }
+  /* View 2: By Championship */
+  .cview { padding: 14px 18px 28px; max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+  .yr-hdr { display: flex; align-items: baseline; gap: 10px; margin: 0 0 8px; padding-bottom: 4px; border-bottom: 1px solid #e2e8f0; }
+  .yr-hdr h2 { margin: 0; font-size: 15px; }
+  .ccards { display: flex; flex-direction: column; gap: 10px; }
+  .ccard { background: #fff; border: 1px solid #e2e8f0; border-top: 3px solid #cbd5e1; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 2px rgba(15,23,42,.03); }
+  .ccard.src-IHF { border-top-color: #6366f1; } .ccard.src-AHF { border-top-color: #10b981; } .ccard.src-Trophy { border-top-color: #f97316; }
+  .ccard.flash { box-shadow: 0 0 0 2px #0d9488; }
+  .cc-head { padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer; user-select: none; }
+  .cc-head:hover { background: #f8fafc; }
+  .cc-title { font-weight: 700; font-size: 14px; }
+  .cc-meta, .cc-final { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; font-size: 12px; color: #475569; }
+  .cc-final { font-size: 11.5px; }
+  .cc-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; font-size: 12px; color: #475569; font-variant-numeric: tabular-nums; }
+  .chev { display: inline-block; font-size: 12px; color: #94a3b8; transition: transform .15s; }
+  .ccard.open .chev { transform: rotate(90deg); color: #0f172a; }
+  .cc-body { display: none; border-top: 1px solid #e2e8f0; background: #fcfdff; }
+  .ccard.open .cc-body { display: block; }
+  table.ctbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .ctbl th, .ctbl td { padding: 6px 14px; border-bottom: 1px solid #eef2f6; text-align: left; }
+  .ctbl th { font-size: 11px; color: #64748b; background: #f8fafc; font-weight: 600; }
+  .ctbl tbody tr:last-child td { border-bottom: 0; }
+  /* View 3: Compact Matrix */
+  .mtbl .st0 { position: sticky; left: 0; z-index: 3; width: 235px; min-width: 235px; max-width: 235px; background: #fff; border-right: 1px solid #e2e8f0; padding: 5px 10px; }
+  .mtbl .st1 { position: sticky; left: 235px; z-index: 3; width: 52px; min-width: 52px; background: #fff; text-align: center; font-variant-numeric: tabular-nums; font-weight: 700; }
+  .mtbl .st2 { position: sticky; left: 287px; z-index: 3; width: 58px; min-width: 58px; background: #fff; text-align: center; font-variant-numeric: tabular-nums; font-weight: 700; border-right: 2px solid #cbd5e1; }
+  .mtbl thead .st0, .mtbl thead .st1, .mtbl thead .st2 { z-index: 9; background: #f8fafc; vertical-align: bottom; padding-bottom: 8px; }
+  th.mth { width: 34px; min-width: 34px; max-width: 34px; padding: 0; vertical-align: bottom; background: transparent; }
+  .mth-in { position: relative; width: 34px; height: 134px; }
+  .mth-in .rot { position: absolute; bottom: 8px; left: 14px; transform: rotate(-48deg); transform-origin: bottom left; white-space: nowrap; font-size: 11px; font-weight: 600; color: #334155; display: inline-flex; align-items: center; gap: 4px; }
+  th.mth:hover .rot { color: #0f766e; }
+  .sdot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .sdot-IHF { background: #6366f1; } .sdot-AHF { background: #10b981; } .sdot-Trophy { background: #f97316; }
+  td.mcell { width: 34px; min-width: 34px; max-width: 34px; text-align: center; padding: 4px 3px; }
+  .sq { width: 25px; height: 25px; margin: 0 auto; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; border: 2px solid transparent; position: relative; }
+  .sq0 { background: #f1f5f9; color: #cbd5e1; font-weight: 400; }
+  .sq1 { background: #ccfbf1; color: #115e59; } .sq2 { background: #5eead4; color: #0f172a; } .sq3 { background: #14b8a6; color: #fff; } .sq4 { background: #0f766e; color: #fff; }
+  .sq-F { border-color: #eab308; box-shadow: 0 0 0 1px rgba(234,179,8,.35); } .sq-3 { border-color: #f97316; } .sq-SF { border-color: #3b82f6; }
+  .sq-diff::after { content: ""; position: absolute; top: -2px; right: -2px; width: 6px; height: 6px; border-radius: 50%; background: #d97706; border: 1px solid #fff; }
+  .mleg { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; color: #64748b; margin-left: auto; flex-wrap: wrap; }
+  .mleg .sq { width: 15px; height: 15px; font-size: 9px; border-radius: 4px; }
+  /* Tooltip & Drawer */
+  #tip { position: fixed; z-index: 60; pointer-events: none; display: none; background: #0f172a; color: #f8fafc; padding: 8px 11px; border-radius: 8px; font-size: 11.5px; line-height: 1.45; max-width: 300px; box-shadow: 0 10px 24px rgba(15,23,42,.28); }
+  #tip b { color: #fff; display: block; margin-bottom: 2px; }
+  #tip .tmeta { color: #94a3b8; font-size: 11px; }
+  .drawer { width: 430px; max-width: 100%; border-left: 1px solid #cbd5e1; background: #f8fafc; display: none; flex-direction: column; overflow: hidden; box-shadow: -4px 0 18px rgba(15,23,42,.07); }
+  .drawer.open { display: flex; }
+  .dr-head { background: #fff; padding: 14px 16px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .dr-head h2 { margin: 0 0 5px; font-size: 14.5px; line-height: 1.35; }
+  .dr-sub { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; font-size: 12px; color: #475569; }
+  .dr-close { border: 0; background: #f1f5f9; width: 28px; height: 28px; border-radius: 6px; font-size: 17px; line-height: 1; cursor: pointer; color: #475569; flex-shrink: 0; }
+  .dr-close:hover { background: #e2e8f0; color: #0f172a; }
+  .dr-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; padding: 11px 16px; background: #fff; border-bottom: 1px solid #e2e8f0; }
+  .kpi { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px; text-align: center; }
+  .kpi b { display: block; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .kpi span { font-size: 10px; color: #64748b; }
+  .dr-brk { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; padding: 8px 16px; background: #fff; border-bottom: 1px solid #e2e8f0; font-size: 11px; font-variant-numeric: tabular-nums; }
+  .brk-box { border-radius: 7px; padding: 5px 8px; text-align: center; }
+  .dr-split { background: #fffbeb; border-bottom: 1px solid #fde68a; padding: 8px 16px; font-size: 11.5px; }
+  .dr-split-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 2px 0; font-variant-numeric: tabular-nums; }
+  .dr-body { flex: 1; overflow: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .dr-sec { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #64748b; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-left: 3px solid #cbd5e1; border-radius: 8px; padding: 9px 11px; display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer; }
+  .card:hover { background: #f0fdfa; border-color: #99f6e4; }
+  .card.src-IHF { border-left-color: #6366f1; } .card.src-AHF { border-left-color: #10b981; } .card.src-Trophy { border-left-color: #f97316; }
+  .card-title { font-weight: 600; font-size: 12.5px; }
+  .card-meta { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 4px; font-size: 11px; color: #64748b; }
+  .card-diff { margin-top: 4px; font-size: 11px; color: #b45309; background: #fffbeb; border: 1px solid #fde68a; border-radius: 4px; padding: 1px 6px; display: inline-block; }
+  .card-right { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .empty { padding: 40px; text-align: center; color: #64748b; }
+  @media (max-width: 960px) {
+    .drawer { position: absolute; right: 0; top: 0; bottom: 0; z-index: 25; width: min(430px, 92vw); }
+    input[type=search] { width: 220px; }
+  }
 </style>
 </head>
 <body>
 <div class="page">
   <header>
-    <div><h1>AHF Referee Championship Matrix</h1><span class="meta" id="summary"></span></div>
-    <span class="meta" id="updated"></span>
+    <div class="head-l">
+      <div><h1>AHF Referee Tracker</h1><span class="meta" id="summary"></span></div>
+      <div class="tabs">
+        <button class="tab on" data-tab="refs">By Couple</button>
+        <button class="tab" data-tab="comps">By Championship</button>
+        <button class="tab" data-tab="matrix">Compact Matrix</button>
+      </div>
+    </div>
+    <div class="head-r">
+      <span class="legend">
+        <span class="tag t-F">F</span> Final <span class="tag t-3">3/4</span> 3rd Place <span class="tag t-SF">SF</span> Semi-Final
+        <span><span class="star">*</span> Partners differ</span>
+      </span>
+      <span class="meta" id="updated"></span>
+    </div>
   </header>
   <div class="bar">
-    <label>From <input id="fStart" type="date"></label>
-    <label class="chk"><input id="exclTrophy" type="checkbox"> Exclude IHF Trophy</label>
+    <input id="q" type="search" placeholder="Search referee, country, or championship...">
+    <label class="fld">From <input id="fStart" type="date"></label>
+    <details class="dd" id="ddSource"></details>
+    <details class="dd" id="ddGender"></details>
+    <details class="dd" id="ddLevel"></details>
     <button id="reset" class="btn">Reset</button>
-    <span class="meta" style="margin-left:auto">Click any column header to sort</span>
   </div>
-  <div class="wrap">
-    <table><thead id="thead"></thead><tbody id="tbody"></tbody></table>
-    <div id="empty" class="empty" style="display:none">No matching records.</div>
+  <div class="subbar" id="subbar"></div>
+  <div class="workspace">
+    <div class="main" id="main"></div>
+    <aside class="drawer" id="drawer"></aside>
   </div>
   <footer>
-    <span class="legend">
-      <span class="tag t-F">F</span> Final
-      <span class="tag t-3">3/4</span> 3rd Place
-      <span class="tag t-SF">SF</span> Semi-Final
-      &middot; Source: asianhandball.org &amp; ihf.info (2022+, Indoor, AHF members only)
-    </span>
+    <span>Source: asianhandball.org &amp; ihf.info (2022+, Indoor, AHF members)</span>
     <span id="shown"></span>
   </footer>
 </div>
+<div id="tip"></div>
 
 <script id="ahf-data" type="application/json">__AHF_DATA__</script>
 <script>
 const D = JSON.parse(document.getElementById("ahf-data").textContent);
 const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-const S = { sortKey: "country", sortDir: 1 };
+const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const YEARS = [...new Set(D.competitions.map(c => c.year).filter(Boolean))].sort((a, b) => b - a);
+const COMP_MAP = Object.fromEntries(D.competitions.map(c => [c.key, c]));
+const CP_MAP = Object.fromEntries(D.couples.map(c => [c.id, c]));
 
-$("summary").textContent = `${D.individuals.length} referees · ${D.competitions.length} championships`;
-$("updated").textContent = D.generated_at ? "Updated: " + D.generated_at.replace("T", " ").replace("Z", " UTC") : "";
+const srcKey = s => s === "IHF Trophy" ? "Trophy" : s;
+const sPill = s => `<span class="tag l-${esc(srcKey(s))}">${esc(srcKey(s))}</span>`;
+const gPill = g => { const [t, cls] = g === "Women" ? ["W","g-W"] : g === "Men" ? ["M","g-M"] : ["M&W","g-MW"]; return `<span class="tag ${cls}">${t}</span>`; };
+const tPill = t => `<span class="tag ${t.startsWith("U16") ? "tr-U16" : t === "Jr/Yth" ? "tr-JrYth" : "tr-" + t}">${esc(t)}</span>`;
+const fmtDates = (s, e) => !s && !e ? "" : (!e || s === e ? (s || e) : (s.slice(0,4) === e.slice(0,4) ? `${s} ~ ${e.slice(5)}` : `${s} ~ ${e}`));
+const star = on => on ? '<span class="star">*</span>' : "";
+const stageText = c => [c?.F && "F", c?.["3"] && "3/4", c?.SF && "SF"].filter(Boolean).join("/");
+const koBadges = (f, p3, sf, compact = false) => [
+  f && `<span class="tag t-F">${!compact && f > 1 ? f : ""}F</span>`,
+  p3 && `<span class="tag t-3">${!compact && p3 > 1 ? p3 + "×" : ""}3/4</span>`,
+  sf && `<span class="tag t-SF">${!compact && sf > 1 ? sf : ""}SF</span>`,
+].filter(Boolean).join("");
 
-function toggleSort(key) {
-  if (S.sortKey === key) S.sortDir *= -1;
-  else { S.sortKey = key; S.sortDir = ["name", "country", "gender", "level"].includes(key) ? 1 : -1; }
-  render();
+function shortComp(name) {
+  return name.replace(/^20(\d{2})\s+/, "$1 ").replace(/Women's\s+/g, "W-").replace(/Men's\s+/g, "M-")
+    .replace(/Nations Trophy|IHF Trophy/g, "Trophy").replace(/\s*\(Asia\s+([^)]+)\)/g, " $1").replace(/\s*\(Oceania\)/g, " OCE")
+    .replace(/World Champ/g, "World").replace(/Asian Champ/g, "Asian").replace(/Club League/g, "Club").replace(/\s*Champ\b/g, "")
+    .replace(/Olympic Games\s*\((Men|Women)\)/g, (_, g) => `Olympics ${g[0]}`).replace(/Emerging Nations/g, "Emerging")
+    .replace(/U-16/g, "U16").replace(/U-17/g, "U17").replace(/\s+/g, " ").trim();
 }
 
-const arrow = key => S.sortKey === key ? `<span class="arrow">${S.sortDir === 1 ? "▲" : "▼"}</span>` : "";
-const numCell = (n, cls = "") => `<td class="sum ${cls}">${n ? n : '<span class="z">&middot;</span>'}</td>`;
-function fmtDates(s, e) {
-  if (!s && !e) return "";
-  if (!e || s === e) return s || e;
-  return s.slice(0, 4) === e.slice(0, 4) ? `${s} ~ ${e.slice(5)}` : `${s} ~ ${e}`;
+const FAM_FIRST = new Set(["Hong Kong, China", "Chinese Taipei", "P. R. China", "Republic of Korea"]);
+const GIVEN_FIRST_OVR = new Set(["Chaofan Ren", "Jintian Shi", "Soyoul Kim", "Jongeun Lee"]);
+const TWO_WORD_SUR = ["Eial Awwad", "Abo Asi"];
+function fmtName(name, country) {
+  const parts = String(name || "").trim().split(/\s+/);
+  if (parts.length < 2) return `<span class="ln">${esc(name)}</span>`;
+  if (FAM_FIRST.has(country) && !GIVEN_FIRST_OVR.has(name)) return `<span class="ln">${esc(parts[0])}</span> <span class="fn">${esc(parts.slice(1).join(" "))}</span>`;
+  const k = TWO_WORD_SUR.some(s => name.endsWith(" " + s)) ? 2 : 1;
+  return `<span class="fn">${esc(parts.slice(0, -k).join(" "))}</span> <span class="ln">${esc(parts.slice(-k).join(" "))}</span>`;
+}
+const fmtCoupleInline = cp => cp.members.map(m => fmtName(m.name, cp.country)).join(' <span class="dim">&amp;</span> ');
+const coupleMetaHtml = cp => `<div class="ref-name">${cp.members.map(m => `<div>${fmtName(m.name, cp.country)}</div>`).join("")}</div><div class="ref-sub"><span>${esc(cp.country)}</span>${cp.gender ? `<span class="tag g-${esc(cp.gender)}">${esc(cp.gender)}</span>` : ""}${cp.level ? `<span class="tag l-${esc(cp.level)}">${esc(cp.level)}</span>` : ""}</div>`;
+
+const IOC = {
+  "Bahrain":"BHR BRN","Bangladesh":"BAN BGD","P. R. China":"CHN China","Chinese Taipei":"TPE Taiwan","Hong Kong, China":"HKG",
+  "I. R. Iran":"IRI IRN Iran","Iraq":"IRQ","Japan":"JPN","Jordan":"JOR","Kuwait":"KUW KWT","Maldives":"MDV","Oman":"OMA OMN",
+  "Qatar":"QAT","Republic of Korea":"KOR South Korea","Saudi Arabia":"KSA SAU","Syria":"SYR","Thailand":"THA","United Arab Emirates":"UAE","Uzbekistan":"UZB",
+};
+const FILTERS = {
+  ddSource: { label: "Tournament",     opts: [["IHF","IHF"], ["AHF","AHF"], ["IHF Trophy","IHF Trophy"]] },
+  ddGender: { label: "Referee Gender", opts: [["W","Women (W)"], ["M","Men (M)"], ["","Unknown"]] },
+  ddLevel:  { label: "Referee Level",  opts: [["IHF","IHF"], ["AHF","AHF"], ["","Unlisted"]] },
+};
+
+const S = {
+  tab: "refs",
+  sort: { refs: { k: "country", d: 1 }, matrix: { k: "country", d: 1 } },
+  selCp: null,
+  openComps: new Set(),
+  years: { refs: "All", comps: "All", matrix: String(YEARS[0] || "") },
+  f: { ddSource: new Set(["IHF","AHF","IHF Trophy"]), ddGender: new Set(["W","M",""]), ddLevel: new Set(["IHF","AHF",""]) },
+};
+
+$("summary").textContent = `${D.couples.filter(c => c.level).length} official couples · ${D.competitions.length} championships`;
+$("updated").textContent = D.generated_at ? "Updated: " + D.generated_at.replace("T", " ").replace("Z", " UTC") : "";
+
+function syncDropdowns() {
+  for (const [id, cfg] of Object.entries(FILTERS)) {
+    const el = $(id), set = S.f[id];
+    const lbl = set.size === cfg.opts.length ? "All" : set.size === 0 ? "None" : cfg.opts.filter(([v]) => set.has(v)).map(([v, t]) => v || t).join(", ");
+    el.classList.toggle("filtered", set.size !== cfg.opts.length);
+    el.querySelector("summary").textContent = `${cfg.label}: ${lbl}`;
+    el.querySelectorAll("input").forEach(cb => { cb.checked = set.has(cb.value); });
+  }
+}
+for (const [id, cfg] of Object.entries(FILTERS)) {
+  const el = $(id);
+  el.innerHTML = `<summary></summary><div class="dd-menu">${cfg.opts.map(([v, t]) => `<label><input type="checkbox" value="${esc(v)}" checked> ${esc(t)}</label>`).join("")}</div>`;
+  el.querySelectorAll("input").forEach(cb => cb.onchange = () => { cb.checked ? S.f[id].add(cb.value) : S.f[id].delete(cb.value); syncDropdowns(); render(); });
+}
+
+document.addEventListener("click", e => { document.querySelectorAll("details.dd[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { S.selCp = null; renderDrawer(); syncSelRow(); } });
+
+const arrow = k => S.sort[S.tab]?.k === k ? `<span class="arrow">${S.sort[S.tab].d === 1 ? "▲" : "▼"}</span>` : "";
+function toggleSort(key) {
+  const st = S.sort[S.tab];
+  st.k === key ? (st.d *= -1) : (st.k = key, st.d = ["id", "country"].includes(key) ? 1 : -1);
+  render();
+}
+const coupleHead = (cls = "") => `<th class="${cls}" data-sort="id">Referee Couple${arrow("id")}<button type="button" class="sort-link ${S.sort[S.tab].k === "country" ? "on" : ""}" id="sortCty">Country${arrow("country")}</button></th>`;
+
+function baseComps(yr) {
+  const start = $("fStart").value;
+  return D.competitions.filter(c => (!start || (c.end_date || c.start_date) >= start) && S.f.ddSource.has(c.source) && (yr === "All" || String(c.year) === String(yr)));
+}
+
+function evalCouple(cp, comps) {
+  const ms = cp.members.map(m => {
+    const src = [[0,0],[0,0],[0,0]]; // [IHF, AHF, Trophy] -> [champs, matches]
+    let tc = 0, tm = 0, f = 0, p3 = 0, sf = 0, lastDate = "", lastComp = "";
+    for (const c of comps) {
+      const cell = m.counts[c.key];
+      if (!cell?.all) continue;
+      const si = c.source === "IHF" ? 0 : c.source === "AHF" ? 1 : 2;
+      tc++; tm += cell.all; src[si][0]++; src[si][1] += cell.all;
+      f += cell.F || 0; p3 += cell["3"] || 0; sf += cell.SF || 0;
+      const dt = c.end_date || c.start_date || "";
+      if (dt > lastDate) { lastDate = dt; lastComp = c.name; }
+    }
+    return { name: m.name, counts: m.counts, tc, tm, f, p3, sf, src, lastDate, lastComp };
+  });
+  const mx = k => Math.max(...ms.map(x => x[k]));
+  const diffK = k => ms.length > 1 && ms[0][k] !== ms[1][k];
+  const latest = ms.reduce((a, b) => b.lastDate > a.lastDate ? b : a, ms[0]);
+
+  const evs = [], evMap = {};
+  for (const c of comps) {
+    const c0 = ms[0].counts[c.key] || {}, c1 = ms[1] ? (ms[1].counts[c.key] || {}) : c0;
+    const n = Math.max(c0.all || 0, c1.all || 0);
+    if (!n) continue;
+    const F = Math.max(c0.F || 0, c1.F || 0), p3 = Math.max(c0["3"] || 0, c1["3"] || 0), SF = Math.max(c0.SF || 0, c1.SF || 0);
+    const nDiff = ms.length > 1 && (c0.all || 0) !== (c1.all || 0);
+    const stDiff = ms.length > 1 && ((c0.F || 0) !== (c1.F || 0) || (c0["3"] || 0) !== (c1["3"] || 0) || (c0.SF || 0) !== (c1.SF || 0));
+    const diff = nDiff || stDiff;
+    const detail = diff ? ms.map((m, i) => { const cc = i ? c1 : c0, st = stageText(cc); return `${m.name}: ${cc.all || 0}${st ? ` (${st})` : ""}`; }).join(" · ") : "";
+    evMap[c.key] = { c, n, F, p3, SF, nDiff, stDiff, diff, detail };
+    evs.push(evMap[c.key]);
+  }
+  const src = [0,1,2].map(i => [Math.max(...ms.map(x => x.src[i][0])), Math.max(...ms.map(x => x.src[i][1]))]);
+  const anyDiff = ms.length > 1 && (diffK("tc") || diffK("tm") || diffK("f") || diffK("p3") || diffK("sf") || evs.some(e => e.diff));
+  return { ...cp, ms, evs, evMap, src, lastDate: latest.lastDate, lastComp: latest.lastComp, anyDiff, tc: mx("tc"), tm: mx("tm"), f: mx("f"), p3: mx("p3"), sf: mx("sf"), tcDiff: diffK("tc"), tmDiff: diffK("tm") };
+}
+
+function getCoupleRows(comps, query) {
+  const q = query.trim().toLowerCase(), rows = [];
+  for (const cp of D.couples) {
+    if (!S.f.ddGender.has(cp.gender || "") || !S.f.ddLevel.has(cp.level || "")) continue;
+    const row = evalCouple(cp, comps);
+    if (!row.tm && !cp.level) continue;
+    if (q && !`${cp.id} ${cp.country} ${IOC[cp.country] || ""} ${row.evs.map(e => e.c.name).join(" ")}`.toLowerCase().includes(q)) continue;
+    rows.push(row);
+  }
+  const { k, d } = S.sort[S.tab];
+  rows.sort((a, b) => {
+    if (k === "id" || k === "country") return d * a[k].localeCompare(b[k]) || a.id.localeCompare(b.id);
+    if (k === "lastDate") return d * a.lastDate.localeCompare(b.lastDate) || b.tm - a.tm || a.id.localeCompare(b.id);
+    const av = k in a ? a[k] : (a.evMap[k]?.n || 0), bv = k in b ? b[k] : (b.evMap[k]?.n || 0);
+    return d * (av - bv) || b.tm - a.tm || a.id.localeCompare(b.id);
+  });
+  return rows;
+}
+
+function renderYearBar(extra = "") {
+  const cur = S.years[S.tab];
+  $("subbar").innerHTML = `<div class="yr-pills">${["All", ...YEARS].map(y => `<button class="ypill ${String(cur) === String(y) ? "on" : ""}" data-yr="${y}">${y}</button>`).join("")}</div>${extra}`;
+  $("subbar").querySelectorAll(".ypill").forEach(b => b.onclick = () => { S.years[S.tab] = b.dataset.yr; render(); });
+}
+
+function bindCoupleTable() {
+  $("main").querySelectorAll("th[data-sort]").forEach(th => th.onclick = () => toggleSort(th.dataset.sort));
+  $("sortCty").onclick = e => { e.stopPropagation(); toggleSort("country"); };
+  $("main").querySelectorAll("tr[data-cp]").forEach(tr => tr.onclick = () => {
+    S.selCp = S.selCp === tr.dataset.cp ? null : tr.dataset.cp;
+    syncSelRow(); renderDrawer();
+  });
+}
+
+function renderCouples(q) {
+  const comps = baseComps(S.years.refs), rows = getCoupleRows(comps, q);
+  renderYearBar();
+  $("shown").textContent = `Showing ${rows.length} couples across ${comps.length} championships (${S.years.refs})`;
+  if (!rows.length) { $("main").innerHTML = '<div class="empty">No matching referee couples.</div>'; return; }
+
+  $("main").innerHTML = `<table class="rtbl">
+    <thead><tr>${coupleHead()}<th data-sort="lastDate">Last Championship${arrow("lastDate")}</th><th class="num-r" data-sort="tc">Champs${arrow("tc")}</th><th class="num-r" data-sort="tm">Matches${arrow("tm")}</th><th>Championships Officiated</th></tr></thead>
+    <tbody>${rows.map(r => {
+      const shown = r.evs.slice(0, 4), rest = r.evs.length - shown.length;
+      const pills = shown.map(ev => `<span class="cpill src-${esc(srcKey(ev.c.source))}" title="${esc(`${ev.c.name} (${ev.c.host_country}, ${fmtDates(ev.c.start_date, ev.c.end_date)})${ev.detail ? "\n" + ev.detail : ""}`)}">${esc(shortComp(ev.c.name))}<span class="cnt">&middot; ${ev.n}${star(ev.diff)}</span>${koBadges(ev.F, ev.p3, ev.SF, true)}</span>`).join("");
+      const tipK = k => r[k + "Diff"] ? r.ms.map(m => `${m.name}: ${m[k]}`).join(" · ") : "";
+      return `<tr data-cp="${esc(r.id)}" class="${S.selCp === r.id ? "sel" : ""}">
+        <td class="ref-cell">${coupleMetaHtml(r)}</td>
+        <td class="dt-cell ${r.lastDate ? "" : "dim"}" title="${esc(r.lastComp)}">${r.lastDate ? r.lastDate.slice(0, 7) : "—"}</td>
+        <td class="num-r" title="${esc(tipK("tc"))}">${r.tc ? `${r.tc}${star(r.tcDiff)}` : '<span class="z">&middot;</span>'}</td>
+        <td class="num-r" title="${esc(tipK("tm"))}">${r.tm ? `${r.tm}${star(r.tmDiff)}` : '<span class="z">&middot;</span>'}</td>
+        <td><div class="pills-wrap">${pills || '<span class="dim" style="font-size:12px">No matches in selected filter</span>'}${rest > 0 ? `<button type="button" class="more-btn">+${rest} more</button>` : ""}</div></td>
+      </tr>`;
+    }).join("")}</tbody></table>`;
+  bindCoupleTable();
+}
+
+function renderComps(q) {
+  const ql = q.trim().toLowerCase();
+  const comps = baseComps(S.years.comps).filter(c => {
+    if (!ql) return true;
+    const cpNames = D.couples.filter(cp => cp.members.some(m => m.counts[c.key]?.all > 0)).map(cp => `${cp.id} ${cp.country} ${IOC[cp.country] || ""}`).join(" ");
+    return `${c.name} ${c.host_country} ${c.league} ${cpNames}`.toLowerCase().includes(ql);
+  });
+  const allOpen = comps.length > 0 && comps.every(c => S.openComps.has(c.key));
+  renderYearBar(`<button class="btn btn-sm" id="toggleAll" style="margin-left:auto">${allOpen ? "Collapse All" : "Expand All"}</button>`);
+  $("toggleAll").onclick = () => { comps.forEach(c => allOpen ? S.openComps.delete(c.key) : S.openComps.add(c.key)); render(); };
+  $("shown").textContent = `Showing ${comps.length} championships`;
+  if (!comps.length) { $("main").innerHTML = '<div class="empty">No matching championships.</div>'; return; }
+
+  const byYr = new Map();
+  for (const c of comps) { if (!byYr.has(c.year)) byYr.set(c.year, []); byYr.get(c.year).push(c); }
+
+  $("main").innerHTML = `<div class="cview">${[...byYr.entries()].map(([yr, list]) => `<section>
+    <div class="yr-hdr"><h2>${yr}</h2><span class="meta">${list.length} championship${list.length > 1 ? "s" : ""}</span></div>
+    <div class="ccards">${list.map(c => {
+      const roster = D.couples.map(cp => ({ cp, ev: evalCouple(cp, [c]).evMap[c.key] })).filter(x => x.ev)
+        .sort((a, b) => (b.ev.F*10000 + b.ev.p3*100 + b.ev.SF) - (a.ev.F*10000 + a.ev.p3*100 + a.ev.SF) || b.ev.n - a.ev.n || a.cp.country.localeCompare(b.cp.country) || a.cp.id.localeCompare(b.cp.id));
+      const finStr = roster.filter(x => x.ev.F > 0).map(x => `${fmtCoupleInline(x.cp)}${star(x.ev.stDiff)} <span class="dim">(${esc(x.cp.country)})</span>`).join(" &middot; ");
+      return `<div class="ccard src-${esc(srcKey(c.source))}${S.openComps.has(c.key) ? " open" : ""}" data-ckey="${esc(c.key)}">
+        <div class="cc-head">
+          <div>
+            <div class="cc-title">${esc(c.name)}</div>
+            <div class="cc-meta">${sPill(c.source)}${gPill(c.gender)}${tPill(c.tier)}<span>${esc(c.host_country)}</span><span class="dim">${esc(fmtDates(c.start_date, c.end_date))}</span></div>
+            ${finStr ? `<div class="cc-final"><span class="tag t-F">F</span><span>${finStr}</span></div>` : ""}
+          </div>
+          <div class="cc-right"><span><b>${roster.length}</b> couple${roster.length === 1 ? "" : "s"} &middot; <b>${c.ahf_matches || 0}</b> matches</span><span class="chev">&#9656;</span></div>
+        </div>
+        <div class="cc-body"><table class="ctbl">
+          <thead><tr><th>#</th><th>Referee Couple</th><th>Country</th><th>Gender</th><th>Level</th><th style="text-align:right">Matches</th><th>Knockout</th></tr></thead>
+          <tbody>${roster.map(({ cp, ev }, idx) => `<tr data-jump-cp="${esc(cp.id)}" title="${esc(ev.detail)}">
+            <td class="dim">${idx + 1}</td><td>${fmtCoupleInline(cp)}</td><td>${esc(cp.country)}</td>
+            <td>${cp.gender ? `<span class="tag g-${esc(cp.gender)}">${esc(cp.gender)}</span>` : '<span class="z">&middot;</span>'}</td>
+            <td>${cp.level ? `<span class="tag l-${esc(cp.level)}">${esc(cp.level)}</span>` : '<span class="z">&middot;</span>'}</td>
+            <td class="num-r"><span class="n n${Math.min(ev.n, 5)}">${ev.n}</span>${star(ev.nDiff)}</td>
+            <td>${koBadges(ev.F, ev.p3, ev.SF) ? `${koBadges(ev.F, ev.p3, ev.SF)}${star(ev.stDiff)}` : '<span class="z">&middot;</span>'}</td>
+          </tr>`).join("")}</tbody>
+        </table></div>
+      </div>`;
+    }).join("")}</div></section>`).join("")}</div>`;
+
+  $("main").querySelectorAll(".cc-head").forEach(hd => hd.onclick = () => {
+    const card = hd.closest(".ccard"), k = card.dataset.ckey;
+    S.openComps.has(k) ? S.openComps.delete(k) : S.openComps.add(k);
+    card.classList.toggle("open");
+  });
+  $("main").querySelectorAll("tr[data-jump-cp]").forEach(tr => tr.onclick = () => {
+    S.tab = "refs"; S.years.refs = "All"; S.selCp = tr.dataset.jumpCp; syncTabs(); render();
+    $("main").querySelector("tr.sel")?.scrollIntoView({ block: "nearest" });
+  });
+}
+
+function renderMatrix(q) {
+  const comps = baseComps(S.years.matrix), rows = getCoupleRows(comps, q);
+  renderYearBar(`<div class="mleg"><span>Matches:</span><span class="sq sq1">1</span><span class="sq sq2">4</span><span class="sq sq3">7</span><span class="sq sq4">9</span><span>Border:</span><span class="sq sq1 sq-F">F</span><span class="sq sq1 sq-3">3</span><span class="sq sq1 sq-SF">S</span></div>`);
+  $("shown").textContent = `Showing ${rows.length} couples across ${comps.length} championships (${S.years.matrix})`;
+  if (!rows.length || !comps.length) { $("main").innerHTML = '<div class="empty">No matching records.</div>'; return; }
+
+  $("main").innerHTML = `<table class="mtbl">
+    <thead><tr>
+      ${coupleHead("st0")}<th class="st1" data-sort="tc">Champs${arrow("tc")}</th><th class="st2" data-sort="tm">Matches${arrow("tm")}</th>
+      ${comps.map(c => `<th class="mth" data-sort="${esc(c.key)}" data-tip-comp="${esc(c.key)}"><div class="mth-in"><span class="rot"><span class="sdot sdot-${esc(srcKey(c.source))}"></span>${esc(shortComp(c.name))}${arrow(c.key)}</span></div></th>`).join("")}
+    </tr></thead>
+    <tbody>${rows.map(r => `<tr data-cp="${esc(r.id)}" class="${S.selCp === r.id ? "sel" : ""}">
+      <td class="st0">${coupleMetaHtml(r)}</td>
+      <td class="st1">${r.tc ? `${r.tc}${star(r.tcDiff)}` : '<span class="z">&middot;</span>'}</td>
+      <td class="st2">${r.tm ? `${r.tm}${star(r.tmDiff)}` : '<span class="z">&middot;</span>'}</td>
+      ${comps.map(c => {
+        const ev = r.evMap[c.key];
+        if (!ev) return `<td class="mcell"><span class="sq sq0">&middot;</span></td>`;
+        const lv = ev.n <= 2 ? 1 : ev.n <= 5 ? 2 : ev.n <= 8 ? 3 : 4;
+        const ko = ev.F ? " sq-F" : ev.p3 ? " sq-3" : ev.SF ? " sq-SF" : "";
+        return `<td class="mcell"><span class="sq sq${lv}${ko}${ev.diff ? " sq-diff" : ""}" data-tip-cp="${esc(r.id)}" data-tip-comp="${esc(c.key)}">${ev.n}</span></td>`;
+      }).join("")}
+    </tr>`).join("")}</tbody></table>`;
+
+  bindCoupleTable();
+  $("main").querySelectorAll("[data-tip-comp]").forEach(el => {
+    el.onmouseenter = e => showTip(e, el.dataset.tipComp, el.dataset.tipCp);
+    el.onmousemove = moveTip;
+    el.onmouseleave = hideTip;
+  });
 }
 
 function render() {
-  const startDate = $("fStart").value, exclTrophy = $("exclTrophy").checked;
-  const comps = D.competitions.filter(c => {
-    if (startDate && (c.end_date || c.start_date) < startDate) return false;
-    if (exclTrophy && c.source === "IHF Trophy") return false;
-    return true;
-  });
-
-  const rows = [];
-  for (const r of D.individuals) {
-    let tc = 0, tcI = 0, tcA = 0, tcT = 0;
-    let tm = 0, tmI = 0, tmA = 0, tmT = 0;
-    for (const c of comps) {
-      const n = (r.counts[c.key] || {}).all || 0;
-      if (!n) continue;
-      tc++; tm += n;
-      if (c.source === "IHF") { tcI++; tmI += n; }
-      else if (c.source === "AHF") { tcA++; tmA += n; }
-      else { tcT++; tmT += n; }
-    }
-    if (!tm) continue;
-    rows.push({ ...r, tc, tcI, tcA, tcT, tm, tmI, tmA, tmT });
-  }
-
-  const lvlRank = lv => lv === "IHF" ? 0 : lv === "AHF" ? 1 : 2;
-  const valOf = (r, k) => (k in r ? r[k] : (r.counts[k] || {}).all || 0);
-  rows.sort((a, b) => {
-    const k = S.sortKey, d = S.sortDir;
-    if (k === "name" || k === "country") return d * a[k].localeCompare(b[k]) || a.name.localeCompare(b.name);
-    if (k === "gender") return d * (a.gender || "Z").localeCompare(b.gender || "Z") || a.country.localeCompare(b.country) || a.name.localeCompare(b.name);
-    if (k === "level") return d * (lvlRank(a.level) - lvlRank(b.level)) || a.country.localeCompare(b.country) || a.name.localeCompare(b.name);
-    return d * (valOf(a, k) - valOf(b, k)) || b.tm - a.tm || a.name.localeCompare(b.name);
-  });
-
-  $("shown").textContent = `Showing ${rows.length} referees across ${comps.length} championships`;
-
-  $("thead").innerHTML = `
-    <tr class="row-top">
-      <th class="c-name" rowspan="2" data-sort="name">Referee Name${arrow("name")}</th>
-      <th class="c-country" rowspan="2" data-sort="country">Country${arrow("country")}</th>
-      <th class="c-gen" rowspan="2" data-sort="gender">Gender${arrow("gender")}</th>
-      <th class="c-lvl" rowspan="2" data-sort="level">Level${arrow("level")}</th>
-      <th class="grp grp-end" colspan="4">Champs</th>
-      <th class="grp grp-end" colspan="4">Matches</th>
-      ${comps.map(c => {
-        const srcKey = c.source === "IHF Trophy" ? "Trophy" : c.source;
-        const gCode = c.gender === "Women" ? "W" : c.gender === "Men" ? "M" : "M&W";
-        const gCls = c.gender === "Women" ? "g-W" : c.gender === "Men" ? "g-M" : "g-MW";
-        const tCls = c.tier.startsWith("U16") ? "tr-U16" : c.tier === "Jr/Yth" ? "tr-JrYth" : `tr-${c.tier}`;
-        const dt = fmtDates(c.start_date, c.end_date);
-        const tip = `${c.league} (${c.category}) | ${c.host_country}${c.host_city ? " (" + c.host_city + ")" : ""} | ${c.start_date}..${c.end_date}`;
-        return `<th class="comp src-${esc(srcKey)}" rowspan="2" data-sort="${esc(c.key)}" title="${esc(tip)}">${esc(c.name)}${arrow(c.key)}<div class="pills"><span class="tag l-${esc(srcKey)}">${esc(srcKey)}</span><span class="tag ${gCls}">${gCode}</span><span class="tag ${tCls}">${esc(c.tier)}</span></div>${c.host_country ? `<small class="host">${esc(c.host_country)}</small>` : ""}${dt ? `<small class="dt">${esc(dt)}</small>` : ""}</th>`;
-      }).join("")}
-    </tr>
-    <tr class="row-sub">
-      <th class="sum" data-sort="tc">Total${arrow("tc")}</th>
-      <th class="sum sum-ihf" data-sort="tcI">IHF${arrow("tcI")}</th>
-      <th class="sum sum-ahf" data-sort="tcA">AHF${arrow("tcA")}</th>
-      <th class="sum sum-tr grp-end" data-sort="tcT" title="IHF Trophy">Trophy${arrow("tcT")}</th>
-      <th class="sum" data-sort="tm">Total${arrow("tm")}</th>
-      <th class="sum sum-ihf" data-sort="tmI">IHF${arrow("tmI")}</th>
-      <th class="sum sum-ahf" data-sort="tmA">AHF${arrow("tmA")}</th>
-      <th class="sum sum-tr grp-end" data-sort="tmT" title="IHF Trophy">Trophy${arrow("tmT")}</th>
-    </tr>`;
-
-  $("thead").querySelectorAll("th[data-sort]").forEach(th => th.onclick = () => toggleSort(th.dataset.sort));
-
-  $("empty").style.display = rows.length && comps.length ? "none" : "block";
-  $("tbody").innerHTML = rows.map(r => `<tr>
-    <td class="c-name" title="${esc(r.name)}">${esc(r.name)}</td>
-    <td class="c-country">${esc(r.country)}</td>
-    <td class="c-gen">${r.gender ? `<span class="tag g-${esc(r.gender)}">${esc(r.gender)}</span>` : `<span class="z">&middot;</span>`}</td>
-    <td class="c-lvl">${r.level ? `<span class="tag l-${esc(r.level)}">${esc(r.level)}</span>` : `<span class="z">&middot;</span>`}</td>
-    ${numCell(r.tc, "sum-tot")}${numCell(r.tcI)}${numCell(r.tcA)}${numCell(r.tcT, "grp-end")}
-    ${numCell(r.tm, "sum-tot")}${numCell(r.tmI)}${numCell(r.tmA)}${numCell(r.tmT, "grp-end")}
-    ${comps.map(c => {
-      const cell = r.counts[c.key], n = cell?.all || 0;
-      if (!n) return `<td class="val"><span class="z">&middot;</span></td>`;
-      const st = [["F", "F", "Final"], ["3", "3/4", "3rd Place"], ["SF", "SF", "Semi-Final"]].filter(([k]) => cell[k]);
-      const tip = esc(`${r.name} — ${c.name}: ${n} match${n > 1 ? "es" : ""}${st.length ? " (" + st.map(x => x[2]).join(", ") + ")" : ""}`);
-      return `<td class="val" title="${tip}"><span class="cell"><span class="n n${Math.min(n, 5)}">${n}</span>${st.map(([k, txt]) => `<span class="tag t-${k}">${txt}</span>`).join("")}</span></td>`;
-    }).join("")}
-  </tr>`).join("");
+  hideTip();
+  const q = $("q").value;
+  if (S.tab === "refs") renderCouples(q);
+  else if (S.tab === "comps") renderComps(q);
+  else renderMatrix(q);
+  renderDrawer();
 }
 
+function showTip(e, cKey, cpId) {
+  const c = COMP_MAP[cKey]; if (!c) return;
+  let extra = "";
+  if (cpId && CP_MAP[cpId]) {
+    const ev = evalCouple(CP_MAP[cpId], [c]).evMap[cKey];
+    if (ev) {
+      const st = [ev.F && "Final", ev.p3 && "3rd Place", ev.SF && "Semi-Final"].filter(Boolean).join(", ");
+      extra = ev.diff ? `<div style="margin-top:4px;color:#fcd34d">${esc(ev.detail)}</div>` : `<div style="margin-top:4px">${esc(cpId)}: <b>${ev.n} match${ev.n > 1 ? "es" : ""}</b>${st ? ` (${st})` : ""}</div>`;
+    }
+  }
+  $("tip").innerHTML = `<b>${esc(c.name)}</b><div class="tmeta">${esc(c.source)} &middot; ${esc(c.gender)} &middot; ${esc(c.tier)}<br>${esc(c.host_country)} &middot; ${esc(fmtDates(c.start_date, c.end_date))}</div>${extra}`;
+  $("tip").style.display = "block";
+  moveTip(e);
+}
+function moveTip(e) {
+  const t = $("tip");
+  t.style.left = `${Math.max(8, Math.min(e.clientX + 14, window.innerWidth - t.offsetWidth - 12))}px`;
+  t.style.top = `${Math.max(8, Math.min(e.clientY + 14, window.innerHeight - t.offsetHeight - 12))}px`;
+}
+const hideTip = () => { $("tip").style.display = "none"; };
+const syncSelRow = () => $("main").querySelectorAll("tr[data-cp]").forEach(tr => tr.classList.toggle("sel", tr.dataset.cp === S.selCp));
+
+function renderDrawer() {
+  const dr = $("drawer");
+  if (!S.selCp || S.tab === "comps" || !CP_MAP[S.selCp]) { dr.classList.remove("open"); dr.innerHTML = ""; return; }
+  const cp = CP_MAP[S.selCp], row = evalCouple(cp, baseComps(S.years[S.tab]));
+
+  dr.innerHTML = `
+    <div class="dr-head">
+      <div><h2>${cp.members.map(m => fmtName(m.name, cp.country)).join("<br>")}</h2><div class="dr-sub"><span>${esc(cp.country)}</span>${cp.gender ? `<span class="tag g-${esc(cp.gender)}">${esc(cp.gender)}</span>` : ""}${cp.level ? `<span class="tag l-${esc(cp.level)}">${esc(cp.level)}</span>` : ""}</div></div>
+      <button class="dr-close" title="Close">&times;</button>
+    </div>
+    <div class="dr-kpis">
+      <div class="kpi"><b>${row.tc}${star(row.tcDiff)}</b><span>Champs</span></div>
+      <div class="kpi"><b>${row.tm}${star(row.tmDiff)}</b><span>Matches</span></div>
+      <div class="kpi"><b>${row.f || row.p3 || row.sf ? koBadges(row.f, row.p3, row.sf) : "—"}</b><span>Knockouts</span></div>
+      <div class="kpi"><b>${row.lastDate ? row.lastDate.slice(0, 7) : "—"}</b><span>Last Champ</span></div>
+    </div>
+    <div class="dr-brk">${[["IHF","l-IHF"],["AHF","l-AHF"],["Trophy","l-Trophy"]].map(([lbl, cls], i) => `<div class="brk-box ${cls}"><b>${lbl}</b><br>${row.src[i][0]}c / ${row.src[i][1]}m</div>`).join("")}</div>
+    ${row.anyDiff ? `<div class="dr-split"><div class="dr-sec" style="color:#92400e;margin-bottom:4px">Individual Breakdown</div>${row.ms.map(m => `<div class="dr-split-row"><span>${fmtName(m.name, cp.country)}</span><span>${m.tc}c &middot; ${m.tm}m ${koBadges(m.f, m.p3, m.sf)}</span></div>`).join("")}</div>` : ""}
+    <div class="dr-body">
+      <div class="dr-sec">Officiated Championships (${row.evs.length})</div>
+      ${row.evs.length ? row.evs.map(ev => `<div class="card src-${esc(srcKey(ev.c.source))}" data-jump-comp="${esc(ev.c.key)}">
+        <div>
+          <div class="card-title">${esc(ev.c.name)}</div>
+          <div class="card-meta">${sPill(ev.c.source)}${gPill(ev.c.gender)}${tPill(ev.c.tier)}<span>${esc(ev.c.host_country)}</span><span>${esc(fmtDates(ev.c.start_date, ev.c.end_date))}</span></div>
+          ${ev.detail ? `<div class="card-diff">${esc(ev.detail)}</div>` : ""}
+        </div>
+        <div class="card-right"><span class="n n${Math.min(ev.n, 5)}">${ev.n}</span>${koBadges(ev.F, ev.p3, ev.SF)}</div>
+      </div>`).join("") : '<div class="empty">No officiated championships in selected filter.</div>'}
+    </div>`;
+
+  dr.querySelector(".dr-close").onclick = () => { S.selCp = null; syncSelRow(); renderDrawer(); };
+  dr.querySelectorAll("[data-jump-comp]").forEach(el => el.onclick = () => {
+    const ck = el.dataset.jumpComp;
+    S.tab = "comps"; S.years.comps = "All"; S.openComps.add(ck); syncTabs(); render();
+    const card = $("main").querySelector(`.ccard[data-ckey="${CSS.escape(ck)}"]`);
+    if (card) { card.scrollIntoView({ behavior: "smooth", block: "center" }); card.classList.add("flash"); setTimeout(() => card.classList.remove("flash"), 1400); }
+  });
+  dr.classList.add("open");
+}
+
+function syncTabs() {
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.tab === S.tab));
+  $("ddGender").style.display = $("ddLevel").style.display = S.tab === "comps" ? "none" : "";
+}
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => { S.tab = t.dataset.tab; syncTabs(); render(); });
+$("q").addEventListener("input", render);
 $("fStart").addEventListener("change", render);
-$("exclTrophy").addEventListener("change", render);
-$("reset").onclick = () => { $("fStart").value = ""; $("exclTrophy").checked = false; S.sortKey = "country"; S.sortDir = 1; render(); };
+$("reset").onclick = () => {
+  $("q").value = ""; $("fStart").value = "";
+  for (const [id, cfg] of Object.entries(FILTERS)) S.f[id] = new Set(cfg.opts.map(o => o[0]));
+  S.sort = { refs: { k: "country", d: 1 }, matrix: { k: "country", d: 1 } };
+  S.selCp = null; S.years = { refs: "All", comps: "All", matrix: String(YEARS[0] || "") }; S.openComps.clear();
+  syncDropdowns(); syncTabs(); render();
+};
+
+syncDropdowns();
+syncTabs();
 render();
 </script>
 </body>

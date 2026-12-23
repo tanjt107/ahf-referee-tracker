@@ -467,621 +467,550 @@
     "southeast-asian-games-mens-handball": "SEA Games (Men)",
     "southeast-asian-games-womens-handball": "SEA Games (Women)"
   },
-  "referees": {
-    "Ahmed Mohamed Ali": {
+  "couples": [
+    {
+      "names": [
+        "Ahmed Mohamed Ali",
+        "Maitham Al-Aradi"
+      ],
+      "country": "Bahrain",
       "gender": "M",
-      "level": "AHF",
-      "country": "Bahrain"
+      "level": "AHF"
     },
-    "Ali Al-Shamrookh": {
+    {
+      "names": [
+        "Ali Al-Shamrookh",
+        "Mohammed Jawad"
+      ],
+      "country": "Bahrain",
       "gender": "M",
-      "level": "AHF",
-      "country": "Bahrain"
+      "level": "AHF"
     },
-    "Hasan Ahmed": {
+    {
+      "names": [
+        "Hasan Ahmed",
+        "Sayed Ali Ebrahim"
+      ],
+      "country": "Bahrain",
       "gender": "M",
-      "level": "AHF",
-      "country": "Bahrain"
+      "level": "AHF"
     },
-    "Hawra Al-Mudhaweb": {
+    {
+      "names": [
+        "Hawra Al-Mudhaweb",
+        "Zainab Thabet"
+      ],
+      "country": "Bahrain",
       "gender": "W",
-      "level": "AHF",
-      "country": "Bahrain"
+      "level": "AHF"
     },
-    "Hussain Saeed Al-Mawt": {
+    {
+      "names": [
+        "Hussain Saeed Al-Mawt",
+        "Samir Ali Marhoon"
+      ],
+      "country": "Bahrain",
       "gender": "M",
-      "level": "IHF",
-      "country": "Bahrain"
+      "level": "IHF"
     },
-    "Maitham Al-Aradi": {
+    {
+      "names": [
+        "Tsao Shao-Hua",
+        "Yeh Han-Lin"
+      ],
+      "country": "Chinese Taipei",
       "gender": "M",
-      "level": "AHF",
-      "country": "Bahrain"
+      "level": "AHF"
     },
+    {
+      "names": [
+        "Lau Ho Kwan",
+        "Tan Jamie Timothy"
+      ],
+      "country": "Hong Kong, China",
+      "gender": "M",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Ahmad Gheisarian",
+        "Amir Gheisarian"
+      ],
+      "country": "I. R. Iran",
+      "gender": "M",
+      "level": "IHF"
+    },
+    {
+      "names": [
+        "Atefeh Mozafarivanani",
+        "Farnaz Mazaheri"
+      ],
+      "country": "I. R. Iran",
+      "gender": "W",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Javad Yazdanian Najafabadi",
+        "Mohamadamein Rezaei"
+      ],
+      "country": "I. R. Iran",
+      "gender": "M",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Marzieh Ghofli",
+        "Mozhgan Hassanzadeh"
+      ],
+      "country": "I. R. Iran",
+      "gender": "W",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Motahareh Najdsamiei",
+        "Zahra Esmaeilkhah Dahka"
+      ],
+      "country": "I. R. Iran",
+      "gender": "W",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Bilal Ibrahim Hashim Al-Ani",
+        "Osamah Sami Jasim"
+      ],
+      "country": "Iraq",
+      "gender": "M",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Hideki Furukawa",
+        "Tetsuro Murata"
+      ],
+      "country": "Japan",
+      "gender": "M",
+      "level": "IHF"
+    },
+    {
+      "names": [
+        "Ken Usui",
+        "Norinaga Kawai"
+      ],
+      "country": "Japan",
+      "gender": "M",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Kosuke Tanaka",
+        "Ryusei Yokota"
+      ],
+      "country": "Japan",
+      "gender": "M",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Akram Al-Zayyat",
+        "Yaser Eial Awwad"
+      ],
+      "country": "Jordan",
+      "gender": "M",
+      "level": "IHF"
+    },
+    {
+      "names": [
+        "Alaa Al-Deen Al-Thoahreh",
+        "Dawood Al-Rawashdeh"
+      ],
+      "country": "Jordan",
+      "gender": "M",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Gana Mamoon Obeidat",
+        "Hebatallah Talal Qasqas"
+      ],
+      "country": "Jordan",
+      "gender": "W",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Khaled Hamdan",
+        "Mohammad Al-Ramadena"
+      ],
+      "country": "Jordan",
+      "gender": "M",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Mohammed Basem Al-Rashed",
+        "Mohammed Jamal Abo Asi"
+      ],
+      "country": "Jordan",
+      "gender": "M",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Abdulrahman Mohsen",
+        "Yousef Al-Qabandi"
+      ],
+      "country": "Kuwait",
+      "gender": "M",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Dalal Al-Naseem",
+        "Maali Nawaf Al-Enezi"
+      ],
+      "country": "Kuwait",
+      "gender": "W",
+      "level": "IHF"
+    },
+    {
+      "names": [
+        "Rafaahaa Ibrahim",
+        "Shizna Rasheed"
+      ],
+      "country": "Maldives",
+      "gender": "W",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Al-Zahraa Al-Maashari",
+        "Lamya Khamis Al-Saadi"
+      ],
+      "country": "Oman",
+      "gender": "W",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Khamis Al-Wahibi",
+        "Omer Said Al-Shahi"
+      ],
+      "country": "Oman",
+      "gender": "M",
+      "level": "IHF"
+    },
+    {
+      "names": [
+        "Muatasam Al-Dughaishi",
+        "Muntasar Al-Dughaishi"
+      ],
+      "country": "Oman",
+      "gender": "M",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Salim Saif Al-Siyabi",
+        "Sultan Saif Al-Siyabi"
+      ],
+      "country": "Oman",
+      "gender": "M",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Chaofan Ren",
+        "Jintian Shi"
+      ],
+      "country": "P. R. China",
+      "gender": "M",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Cheng Yufeng",
+        "Zhou Yunlei"
+      ],
+      "country": "P. R. China",
+      "gender": "M",
+      "level": "IHF"
+    },
+    {
+      "names": [
+        "Li Jiawei",
+        "Wang Yuyang"
+      ],
+      "country": "P. R. China",
+      "gender": "M",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Li Qi",
+        "Lu Yishan"
+      ],
+      "country": "P. R. China",
+      "gender": "W",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Khaled Essa Al-Shaib",
+        "Mahboob Saeed Al-Naemi"
+      ],
+      "country": "Qatar",
+      "gender": "M",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Cha Chang-hwan",
+        "Pak Hyun-jin"
+      ],
+      "country": "Republic of Korea",
+      "gender": "M",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Jongeun Lee",
+        "Soyoul Kim"
+      ],
+      "country": "Republic of Korea",
+      "gender": "W",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Kim Do-yong",
+        "Kwon Jin-su"
+      ],
+      "country": "Republic of Korea",
+      "gender": "M",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Lee Eun-ha",
+        "Lee Ga-eul"
+      ],
+      "country": "Republic of Korea",
+      "gender": "W",
+      "level": "IHF"
+    },
+    {
+      "names": [
+        "Ali Mohammed Al-Sugufi",
+        "Mohammed Al-Sager"
+      ],
+      "country": "Saudi Arabia",
+      "gender": "M",
+      "level": "IHF"
+    },
+    {
+      "names": [
+        "Hassan Hussain Hamzah",
+        "Meshari Saleh Al-Hawil"
+      ],
+      "country": "Saudi Arabia",
+      "gender": "M",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Israa Sadiq Al-Ghafli",
+        "Jenan Hassan Al-Ibrahim"
+      ],
+      "country": "Saudi Arabia",
+      "gender": "W",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Jassim Al-Humod",
+        "Turki Al-Turki"
+      ],
+      "country": "Saudi Arabia",
+      "gender": "M",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Abeer Sallat",
+        "Ranim Rostom"
+      ],
+      "country": "Syria",
+      "gender": "W",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Jedsadapa Jullawong",
+        "Jedsadaporn Jullawong"
+      ],
+      "country": "Thailand",
+      "gender": "W",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Kasidit Noochan",
+        "Teerapat Suansiri"
+      ],
+      "country": "Thailand",
+      "gender": "M",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Arobiddn Imonboev",
+        "Khasan Akhmedov"
+      ],
+      "country": "Uzbekistan",
+      "gender": "M",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Khasan Ismoilov",
+        "Khusan Ismoilov"
+      ],
+      "country": "Uzbekistan",
+      "gender": "M",
+      "level": "IHF"
+    },
+    {
+      "names": [
+        "Khumoyiddin Namozov",
+        "Mirjalol Abdukarimov"
+      ],
+      "country": "Uzbekistan",
+      "gender": "M",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Madina Ergasheva",
+        "Mukhlisakhon Abdumalikova"
+      ],
+      "country": "Uzbekistan",
+      "gender": "W",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Sevara Razakbergenova",
+        "Zakhro Allayarova"
+      ],
+      "country": "Uzbekistan",
+      "gender": "W",
+      "level": "AHF"
+    },
+    {
+      "names": [
+        "Shakhzobdek Shavkatov",
+        "Shokhrukh Shamsiev"
+      ],
+      "country": "Uzbekistan",
+      "gender": "M",
+      "level": "AHF"
+    }
+  ],
+  "historical_referees": {
     "Mohamed Qamber": {
-      "gender": "M",
-      "level": "",
-      "country": "Bahrain"
-    },
-    "Mohammed Jawad": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Bahrain"
+      "country": "Bahrain",
+      "gender": "M"
     },
     "Muammar Al-Watani": {
-      "gender": "M",
-      "level": "",
-      "country": "Bahrain"
-    },
-    "Samir Ali Marhoon": {
-      "gender": "M",
-      "level": "IHF",
-      "country": "Bahrain"
-    },
-    "Sayed Ali Ebrahim": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Bahrain"
-    },
-    "Zainab Thabet": {
-      "gender": "W",
-      "level": "AHF",
-      "country": "Bahrain"
-    },
-    "Tsao Shao-Hua": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Chinese Taipei"
-    },
-    "Yeh Han-Lin": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Chinese Taipei"
-    },
-    "Lau Ho Kwan": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Hong Kong, China"
-    },
-    "Tan Jamie Timothy": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Hong Kong, China"
-    },
-    "Ahmad Gheisarian": {
-      "gender": "M",
-      "level": "IHF",
-      "country": "I. R. Iran"
-    },
-    "Amir Gheisarian": {
-      "gender": "M",
-      "level": "IHF",
-      "country": "I. R. Iran"
-    },
-    "Atefeh Mozafarivanani": {
-      "gender": "W",
-      "level": "AHF",
-      "country": "I. R. Iran"
-    },
-    "Farnaz Mazaheri": {
-      "gender": "W",
-      "level": "AHF",
-      "country": "I. R. Iran"
-    },
-    "Javad Yazdanian Najafabadi": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "I. R. Iran"
-    },
-    "Marzieh Ghofli": {
-      "gender": "W",
-      "level": "AHF",
-      "country": "I. R. Iran"
+      "country": "Bahrain",
+      "gender": "M"
     },
     "Mehdi Tawakoli Ataabadi": {
-      "gender": "M",
-      "level": "",
-      "country": "I. R. Iran"
-    },
-    "Mohamadamein Rezaei": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "I. R. Iran"
-    },
-    "Motahareh Najdsamiei": {
-      "gender": "W",
-      "level": "AHF",
-      "country": "I. R. Iran"
-    },
-    "Mozhgan Hassanzadeh": {
-      "gender": "W",
-      "level": "AHF",
-      "country": "I. R. Iran"
+      "country": "I. R. Iran",
+      "gender": "M"
     },
     "Saeed Valadkhanian": {
-      "gender": "M",
-      "level": "",
-      "country": "I. R. Iran"
-    },
-    "Zahra Esmaeilkhah Dahka": {
-      "gender": "W",
-      "level": "AHF",
-      "country": "I. R. Iran"
-    },
-    "Bilal Ibrahim Hashim Al-Ani": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Iraq"
+      "country": "I. R. Iran",
+      "gender": "M"
     },
     "Dr. Khalid Shakir Hussein": {
-      "gender": "M",
-      "level": "",
-      "country": "Iraq"
+      "country": "Iraq",
+      "gender": "M"
     },
     "Fadhil Kadhim Imran": {
-      "gender": "M",
-      "level": "",
-      "country": "Iraq"
-    },
-    "Osamah Sami Jasim": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Iraq"
-    },
-    "Hideki Furukawa": {
-      "gender": "M",
-      "level": "IHF",
-      "country": "Japan"
-    },
-    "Ken Usui": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Japan"
+      "country": "Iraq",
+      "gender": "M"
     },
     "Kiyoshi Hizaki": {
-      "gender": "M",
-      "level": "",
-      "country": "Japan"
-    },
-    "Kosuke Tanaka": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Japan"
-    },
-    "Norinaga Kawai": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Japan"
-    },
-    "Ryusei Yokota": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Japan"
-    },
-    "Tetsuro Murata": {
-      "gender": "M",
-      "level": "IHF",
-      "country": "Japan"
+      "country": "Japan",
+      "gender": "M"
     },
     "Tomokazu Ikebuchi": {
-      "gender": "M",
-      "level": "",
-      "country": "Japan"
-    },
-    "Akram Al-Zayyat": {
-      "gender": "M",
-      "level": "IHF",
-      "country": "Jordan"
-    },
-    "Alaa Al-Deen Al-Thoahreh": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Jordan"
-    },
-    "Dawood Al-Rawashdeh": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Jordan"
-    },
-    "Gana Mamoon Obeidat": {
-      "gender": "W",
-      "level": "AHF",
-      "country": "Jordan"
-    },
-    "Hebatallah Talal Qasqas": {
-      "gender": "W",
-      "level": "AHF",
-      "country": "Jordan"
-    },
-    "Khaled Hamdan": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Jordan"
-    },
-    "Mohammad Al-Ramadena": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Jordan"
-    },
-    "Mohammed Basem Al-Rashed": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Jordan"
-    },
-    "Mohammed Jamal Abo Asi": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Jordan"
-    },
-    "Yaser Eial Awwad": {
-      "gender": "M",
-      "level": "IHF",
-      "country": "Jordan"
-    },
-    "Abdulrahman Mohsen": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Kuwait"
-    },
-    "Dalal Al-Naseem": {
-      "gender": "W",
-      "level": "IHF",
-      "country": "Kuwait"
+      "country": "Japan",
+      "gender": "M"
     },
     "Hamad Faisal Faraj": {
-      "gender": "M",
-      "level": "",
-      "country": "Kuwait"
+      "country": "Kuwait",
+      "gender": "M"
     },
     "Husain Taqi": {
-      "gender": "M",
-      "level": "",
-      "country": "Kuwait"
+      "country": "Kuwait",
+      "gender": "M"
     },
     "Hussain Ashkanani": {
-      "gender": "M",
-      "level": "",
-      "country": "Kuwait"
-    },
-    "Maali Nawaf Al-Enezi": {
-      "gender": "W",
-      "level": "IHF",
-      "country": "Kuwait"
-    },
-    "Yousef Al-Qabandi": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Kuwait"
-    },
-    "Rafaahaa Ibrahim": {
-      "gender": "W",
-      "level": "AHF",
-      "country": "Maldives"
-    },
-    "Shizna Rasheed": {
-      "gender": "W",
-      "level": "AHF",
-      "country": "Maldives"
-    },
-    "Al-Zahraa Al-Maashari": {
-      "gender": "W",
-      "level": "AHF",
-      "country": "Oman"
+      "country": "Kuwait",
+      "gender": "M"
     },
     "Hisham Saif Al-Dughaishi": {
-      "gender": "M",
-      "level": "",
-      "country": "Oman"
+      "country": "Oman",
+      "gender": "M"
     },
     "Hussain Ali Al-Hasani": {
-      "gender": "M",
-      "level": "",
-      "country": "Oman"
-    },
-    "Khamis Al-Wahibi": {
-      "gender": "M",
-      "level": "IHF",
-      "country": "Oman"
-    },
-    "Lamya Khamis Al-Saadi": {
-      "gender": "W",
-      "level": "AHF",
-      "country": "Oman"
-    },
-    "Muatasam Al-Dughaishi": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Oman"
-    },
-    "Muntasar Al-Dughaishi": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Oman"
-    },
-    "Omer Said Al-Shahi": {
-      "gender": "M",
-      "level": "IHF",
-      "country": "Oman"
-    },
-    "Salim Saif Al-Siyabi": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Oman"
-    },
-    "Sultan Saif Al-Siyabi": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Oman"
-    },
-    "Chaofan Ren": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "P. R. China"
-    },
-    "Cheng Yufeng": {
-      "gender": "M",
-      "level": "IHF",
-      "country": "P. R. China"
-    },
-    "Jintian Shi": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "P. R. China"
+      "country": "Oman",
+      "gender": "M"
     },
     "Kang Xi": {
-      "gender": "M",
-      "level": "",
-      "country": "P. R. China"
-    },
-    "Li Jiawei": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "P. R. China"
-    },
-    "Li Qi": {
-      "gender": "W",
-      "level": "AHF",
-      "country": "P. R. China"
+      "country": "P. R. China",
+      "gender": "M"
     },
     "Liu Yu": {
-      "gender": "M",
-      "level": "",
-      "country": "P. R. China"
-    },
-    "Lu Yishan": {
-      "gender": "W",
-      "level": "AHF",
-      "country": "P. R. China"
-    },
-    "Wang Yuyang": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "P. R. China"
+      "country": "P. R. China",
+      "gender": "M"
     },
     "Wu Hao": {
-      "gender": "M",
-      "level": "",
-      "country": "P. R. China"
+      "country": "P. R. China",
+      "gender": "M"
     },
     "Xu Xiang": {
-      "gender": "M",
-      "level": "",
-      "country": "P. R. China"
-    },
-    "Zhou Yunlei": {
-      "gender": "M",
-      "level": "IHF",
-      "country": "P. R. China"
+      "country": "P. R. China",
+      "gender": "M"
     },
     "Ali Al-Yafei": {
-      "gender": "M",
-      "level": "",
-      "country": "Qatar"
-    },
-    "Khaled Essa Al-Shaib": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Qatar"
+      "country": "Qatar",
+      "gender": "M"
     },
     "Khalid Al-Hail": {
-      "gender": "M",
-      "level": "",
-      "country": "Qatar"
-    },
-    "Mahboob Saeed Al-Naemi": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Qatar"
-    },
-    "Cha Chang-hwan": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Republic of Korea"
-    },
-    "Jongeun Lee": {
-      "country": "Republic of Korea",
-      "gender": "W",
-      "level": "AHF"
-    },
-    "Kim Do-yong": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Republic of Korea"
+      "country": "Qatar",
+      "gender": "M"
     },
     "Koo Bon-ok": {
-      "gender": "M",
-      "level": "",
-      "country": "Republic of Korea"
-    },
-    "Kwon Jin-su": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Republic of Korea"
-    },
-    "Lee Eun-ha": {
-      "gender": "W",
-      "level": "IHF",
-      "country": "Republic of Korea"
-    },
-    "Lee Ga-eul": {
-      "gender": "W",
-      "level": "IHF",
-      "country": "Republic of Korea"
+      "country": "Republic of Korea",
+      "gender": "M"
     },
     "Lee Se-ok": {
-      "gender": "M",
-      "level": "",
-      "country": "Republic of Korea"
-    },
-    "Pak Hyun-jin": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Republic of Korea"
-    },
-    "Soyoul Kim": {
       "country": "Republic of Korea",
-      "gender": "W",
-      "level": "AHF"
-    },
-    "Ali Mohammed Al-Sugufi": {
-      "gender": "M",
-      "level": "IHF",
-      "country": "Saudi Arabia"
-    },
-    "Hassan Hussain Hamzah": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Saudi Arabia"
-    },
-    "Israa Sadiq Al-Ghafli": {
-      "gender": "W",
-      "level": "AHF",
-      "country": "Saudi Arabia"
-    },
-    "Jassim Al-Humod": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Saudi Arabia"
-    },
-    "Jenan Hassan Al-Ibrahim": {
-      "gender": "W",
-      "level": "AHF",
-      "country": "Saudi Arabia"
-    },
-    "Meshari Saleh Al-Hawil": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Saudi Arabia"
-    },
-    "Mohammed Al-Sager": {
-      "gender": "M",
-      "level": "IHF",
-      "country": "Saudi Arabia"
-    },
-    "Turki Al-Turki": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Saudi Arabia"
-    },
-    "Abeer Sallat": {
-      "gender": "W",
-      "level": "AHF",
-      "country": "Syria"
-    },
-    "Ranim Rostom": {
-      "gender": "W",
-      "level": "AHF",
-      "country": "Syria"
-    },
-    "Jedsadapa Jullawong": {
-      "gender": "W",
-      "level": "AHF",
-      "country": "Thailand"
-    },
-    "Jedsadaporn Jullawong": {
-      "gender": "W",
-      "level": "AHF",
-      "country": "Thailand"
-    },
-    "Kasidit Noochan": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Thailand"
-    },
-    "Teerapat Suansiri": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Thailand"
+      "gender": "M"
     },
     "Ali Al-Ameeri": {
-      "gender": "M",
-      "level": "",
-      "country": "United Arab Emirates"
+      "country": "United Arab Emirates",
+      "gender": "M"
     },
     "Ismail Mohammad": {
-      "gender": "M",
-      "level": "",
-      "country": "United Arab Emirates"
-    },
-    "Arobiddn Imonboev": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Uzbekistan"
-    },
-    "Khasan Akhmedov": {
-      "gender": "M",
-      "level": "AHF",
-      "country": "Uzbekistan"
-    },
-    "Khasan Ismoilov": {
-      "gender": "M",
-      "level": "IHF",
-      "country": "Uzbekistan"
-    },
-    "Khumoyiddin Namozov": {
-      "country": "Uzbekistan",
-      "gender": "M",
-      "level": "AHF"
-    },
-    "Khusan Ismoilov": {
-      "gender": "M",
-      "level": "IHF",
-      "country": "Uzbekistan"
-    },
-    "Madina Ergasheva": {
-      "country": "Uzbekistan",
-      "gender": "W",
-      "level": "AHF"
-    },
-    "Mirjalol Abdukarimov": {
-      "country": "Uzbekistan",
-      "gender": "M",
-      "level": "AHF"
-    },
-    "Mukhlisakhon Abdumalikova": {
-      "country": "Uzbekistan",
-      "gender": "W",
-      "level": "AHF"
-    },
-    "Sevara Razakbergenova": {
-      "gender": "W",
-      "level": "AHF",
-      "country": "Uzbekistan"
-    },
-    "Shakhzobdek Shavkatov": {
-      "country": "Uzbekistan",
-      "gender": "M",
-      "level": "AHF"
-    },
-    "Shokhrukh Shamsiev": {
-      "country": "Uzbekistan",
-      "gender": "M",
-      "level": "AHF"
-    },
-    "Zakhro Allayarova": {
-      "gender": "W",
-      "level": "AHF",
-      "country": "Uzbekistan"
+      "country": "United Arab Emirates",
+      "gender": "M"
     }
   },
   "host_overrides": {

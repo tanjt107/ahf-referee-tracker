@@ -48,6 +48,14 @@ def open_db() -> sqlite3.Connection:
     return conn
 
 
+def load_referees(cfg: dict[str, Any]) -> dict[str, dict[str, str]]:
+    refs = {n: {**p, "level": p.get("level", "")} for n, p in cfg.get("historical_referees", {}).items()}
+    for cp in cfg.get("couples", []):
+        for n in cp["names"]:
+            refs[n] = {"country": cp["country"], "gender": cp["gender"], "level": cp["level"]}
+    return refs
+
+
 def fetch(url: str, retries: int = 3) -> tuple[dict[str, str], bytes]:
     for attempt in range(retries):
         try:

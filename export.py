@@ -1,16 +1,16 @@
-"""Export the self-contained interactive HTML matrix from SQLite."""
+"""Export the self-contained interactive HTML dashboard from SQLite."""
 
 from __future__ import annotations
 
 import json
 import re
 import sqlite3
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from common import ROOT
+from common import ROOT, load_referees
 
 MULTI_RE = re.compile(r"^(\d{4}\s+(?:Asian Games|Asian Youth Games|Olympic Games|Youth Olympics|SEA Games|GCC Games))\s+\((?:Men|Women)\)$")
 TROPHY_YJ_RE = re.compile(r"^(\d{4}\s+(?:Men's|Women's)\s+)(?:Youth|Junior)\s+(IHF Trophy(?:\s*\([^)]+\))?)$")
@@ -61,6 +61,7 @@ def merge_ui_events(comps: list[dict[str, Any]], individuals: list[dict[str, Any
             "tier": "Jr/Yth" if kind == "yj" else grp[0]["tier"],
             "start_date": min((x["start_date"] for x in grp if x["start_date"]), default=""),
             "end_date": max((x["end_date"] for x in grp if x["end_date"]), default=""),
+            "ahf_matches": sum(x["ahf_matches"] for x in grp),
             "league": f"{mname} ({'Men & Women' if kind == 'mw' else 'Junior & Youth'})",
         })
 
@@ -74,7 +75,43 @@ def merge_ui_events(comps: list[dict[str, Any]], individuals: list[dict[str, Any
     return merged_comps, merged_inds
 
 
-def export_html(conn: sqlite3.Connection, cfg: dict[str, Any]) -> tuple[Path, list[dict[str, Any]], list[str]]:
+def build_couples(conn: sqlite3.Connection, individuals: list[dict[str, Any]], cfg: dict[str, Any]) -> list[dict[str, Any]]:
+    by_name = {r["name"].lower(): r for r in individuals}
+    used: set[str] = set()
+    groups: list[list[dict[str, Any]]] = []
+
+    for cp in cfg.get("couples", []):
+        if ms := [by_name[n.lower()] for n in cp["names"] if n.lower() in by_name and n.lower() not in used]:
+            used.update(m["name"].lower() for m in ms)
+            groups.append(ms)
+
+    # Auto-pair remaining unlisted/historical referees by mutual top co-officiated partner
+    by_ev: dict[str, list[str]] = defaultdict(list)
+    for eid, name in conn.execute("SELECT event_id, referee_name FROM match_referees"):
+        if (k := name.lower()) not in used:
+            by_ev[eid].append(k)
+    co: dict[str, Counter[str]] = defaultdict(Counter)
+    for ns in by_ev.values():
+        for a in ns:
+            co[a].update(b for b in ns if b != a)
+
+    top = {a: cnts.most_common(1)[0][0] for a, cnts in co.items() if cnts}
+    for r in individuals:
+        if (k := r["name"].lower()) in used:
+            continue
+        p = top.get(k)
+        ms = sorted([r, by_name[p]], key=lambda x: x["name"].lower()) if (p and p not in used and top.get(p) == k and p in by_name) else [r]
+        used.update(m["name"].lower() for m in ms)
+        groups.append(ms)
+
+    couples = [
+        {"id": " & ".join(m["name"] for m in ms), "country": ms[0]["country"], "gender": ms[0]["gender"], "level": ms[0]["level"], "members": [{"name": m["name"], "counts": m["counts"]} for m in ms]}
+        for ms in groups
+    ]
+    return sorted(couples, key=lambda c: (c["country"].lower(), c["id"].lower()))
+
+
+def export_html(conn: sqlite3.Connection, cfg: dict[str, Any]) -> tuple[Path, int, int]:
     out = ROOT / "output"
     out.mkdir(parents=True, exist_ok=True)
 
@@ -86,7 +123,7 @@ def export_html(conn: sqlite3.Connection, cfg: dict[str, Any]) -> tuple[Path, li
     for c in all_comps:
         c["host_country"] = resolve_host_country(c["league_slug"], c["host_city"], c["league"], cfg)
     comps = [c for c in all_comps if c["ahf_matches"] > 0]
-    empty_comps = [f"[{c['source']}] {c['name']}" for c in all_comps if c["ahf_matches"] == 0]
+    empty_count = len(all_comps) - len(comps)
 
     stage_code = {"Final": "F", "3rd Place": "3", "Semi-Final": "SF"}
     rows_map: dict[tuple[str, str, str, str], dict[str, dict[str, int]]] = defaultdict(lambda: defaultdict(lambda: {"all": 0, "F": 0, "3": 0, "SF": 0}))
@@ -100,13 +137,18 @@ def export_html(conn: sqlite3.Connection, cfg: dict[str, Any]) -> tuple[Path, li
         if code := stage_code.get(r["stage"]):
             cell[code] += r["cnt"]
 
-    individuals = [
-        {"name": n, "country": c, "gender": g, "level": lv, "counts": {k: dict(v) for k, v in cm.items()}}
-        for (n, c, g, lv), cm in sorted(rows_map.items(), key=lambda kv: (kv[0][1].lower(), kv[0][0].lower()))
-    ]
+    seen_names = {n.lower() for n, _, _, _ in rows_map}
+    for name, prof in load_referees(cfg).items():
+        if prof.get("level") in ("IHF", "AHF") and name.lower() not in seen_names:
+            rows_map[(name, prof["country"], prof["gender"], prof["level"])]
 
+    individuals = [{"name": n, "country": c, "gender": g, "level": lv, "counts": {k: dict(v) for k, v in cm.items()}} for (n, c, g, lv), cm in rows_map.items()]
     ui_comps, ui_inds = merge_ui_events(comps, individuals)
-    payload = json.dumps({"generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "competitions": ui_comps, "individuals": ui_inds}, ensure_ascii=False).replace("</", "<\\/")
+    keep = ("key", "source", "name", "league", "year", "gender", "tier", "start_date", "end_date", "host_country", "ahf_matches")
+    slim_comps = [{k: c[k] for k in keep} for c in ui_comps]
+    ui_couples = build_couples(conn, ui_inds, cfg)
+
+    payload = json.dumps({"generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "competitions": slim_comps, "couples": ui_couples}, ensure_ascii=False).replace("</", "<\\/")
     html_path = out / "index.html"
     html_path.write_text((ROOT / "template.html").read_text(encoding="utf-8").replace("__AHF_DATA__", payload), encoding="utf-8")
-    return html_path, comps, empty_comps
+    return html_path, len(comps), empty_count

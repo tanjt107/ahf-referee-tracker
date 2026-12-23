@@ -11,7 +11,7 @@ Interactive championship matrix tracking **Asian Handball Federation (AHF) membe
 - **Dual-source scraping**: Syncs indoor competitions and match officials from both AHF (SportsPress API) and IHF (World Championships, Olympic Games, Club WC, Emerging Nations, and Asian/Oceanian/Intercontinental IHF Trophy).
 - **AHF member focus**: Filters out non-AHF guest referees and normalizes country variants, name orderings, and spelling differences against the official 2026–2027 AHF / IHF referee lists (with Gender & Level tags).
 - **Knockout stage highlights**: Labels **Final (`F`)**, **3rd Place (`3/4`)**, and **Semi-Final (`SF`)** appointments directly on each competition cell.
-- **Clean interactive matrix**: Single self-contained HTML dashboard (`output/index.html`) with sticky referee columns, `IHF / AHF / Trophy` breakdowns for Championships and Matches, clickable column sorting, start-date filter, and an **Exclude IHF Trophy** toggle.
+- **Clean three-view dashboard**: Single self-contained HTML app (`output/index.html`) grouped by official referee **couples**, with **By Couple** (inline championship pills + slide-over detail drawer with `IHF / AHF / Trophy` and per-partner breakdowns), **By Championship** (year-grouped expandable cards), and **Compact Matrix** (GitHub-style square heatmap with knockout borders & floating tooltips), plus live search, year pills, start-date filter, and multi-select dropdowns.
 - **Zero dependencies**: Built purely with Python 3.10+ standard library (`sqlite3`, `urllib`, `concurrent.futures`).
 
 ## Data Scope
@@ -39,13 +39,13 @@ python main.py --full       # Force re-scrape all matches
 | `scrape_ihf.py` | `ihf.info` competition discovery & match center scraper |
 | `normalize.py` | AHF federation filter and fuzzy referee name matcher |
 | `export.py` | Host country lookup, UI event merging, and HTML generation |
-| `config.json` | AHF federations, registered referees (`country`/`gender`/`level`), aliases, host cities |
+| `config.json` | AHF federations, official referee couples (`names`/`country`/`gender`/`level`), historical referees, aliases, host cities |
 | `template.html` | Self-contained interactive HTML/CSS/JS matrix template |
 | `data/ahf.db` | SQLite database and incremental scrape cache |
 | `.github/workflows/deploy.yml` | Monthly auto-sync and GitHub Pages deployment |
 
 ## Updating & Hosting
 
-- **Referee registry**: Update `referees` (and edge-case `aliases` or `host_cities`) in `config.json`, then run `python main.py --build-only`.
+- **Referee registry**: Update `couples` (and `historical_referees`, `aliases`, or `host_cities`) in `config.json`, then run `python main.py --build-only`.
 - **Automatic updates**: `.github/workflows/deploy.yml` builds and deploys `output/index.html` to GitHub Pages on every push to `main` (`--build-only`) and runs a full incremental sync on the **1st of every month at 00:00 UTC** (or manually via **Actions → Run workflow**).
 - **GitHub Pages setup**: Enable once under **Settings → Pages → Build and deployment → Source → GitHub Actions**.
