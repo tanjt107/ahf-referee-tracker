@@ -7,7 +7,7 @@
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; background: #f8fafc; }
-  .page { display: flex; flex-direction: column; height: 100vh; }
+  .page { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
   header, .bar, .subbar { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 9px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   header, footer { justify-content: space-between; }
   .subbar { background: #f8fafc; padding: 7px 16px; }
@@ -27,6 +27,9 @@
   .btn { font-weight: 600; cursor: pointer; }
   .btn:hover, .dd > summary:hover { background: #f1f5f9; }
   .btn-sm { height: 26px; padding: 0 9px; font-size: 11.5px; }
+  .bar-filters { display: contents; }
+  .mob-only { display: none; }
+  .btn.active { border-color: #0d9488; background: #f0fdfa; color: #115e59; }
   .dd { position: relative; }
   .dd > summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
   .dd > summary::-webkit-details-marker { display: none; }
@@ -164,6 +167,49 @@
     .drawer { position: absolute; right: 0; top: 0; bottom: 0; z-index: 25; width: min(430px, 92vw); }
     input[type=search] { width: 220px; }
   }
+  @media (max-width: 768px) {
+    header, .bar, .subbar { padding: 8px 12px; gap: 8px; }
+    .head-l { width: 100%; justify-content: space-between; gap: 8px; }
+    .head-r { width: 100%; justify-content: space-between; }
+    .head-r .meta { display: none; }
+    .tabs { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
+    .tab { padding: 6px 4px; font-size: 12px; text-align: center; }
+    .legend { font-size: 10.5px; flex-wrap: wrap; gap: 5px; }
+    input[type=search] { flex: 1; width: auto; min-width: 0; }
+    .mob-only { display: inline-flex; align-items: center; gap: 4px; }
+    .bar-filters { display: none; width: 100%; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 2px; }
+    .bar-filters.open { display: flex; }
+    .dd-menu { max-width: calc(100vw - 24px); }
+    .subbar { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .yr-pills { flex-wrap: nowrap; flex-shrink: 0; }
+    .mleg { display: none; }
+    /* View 1: table rows -> clean vertical cards */
+    table.rtbl, .rtbl thead, .rtbl tbody, .rtbl tr, .rtbl th, .rtbl td { display: block; }
+    table.rtbl { background: transparent; padding-bottom: 16px; }
+    .rtbl thead tr { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 10px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; }
+    .rtbl thead th { position: static; border: 1px solid #e2e8f0; border-radius: 6px; padding: 3px 7px; background: #fff; font-size: 11px; }
+    .rtbl thead th:last-child { display: none; }
+    .rtbl tbody tr { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; margin: 8px 10px; }
+    .rtbl tbody td { border: 0; padding: 0; text-align: left; }
+    .rtbl td.ref-cell { flex: 1 1 100%; min-width: 0; }
+    .rtbl td.pills-td { flex: 1 1 100%; padding-top: 2px; }
+    .rtbl td[data-lbl]::before { content: attr(data-lbl) " "; font-weight: 400; color: #94a3b8; font-size: 11px; }
+    /* View 2: compact cards & scrollable roster */
+    .cview { padding: 10px 10px 24px; gap: 14px; }
+    .cc-head { flex-direction: column; align-items: stretch; gap: 6px; padding: 10px 12px; }
+    .cc-right { justify-content: space-between; }
+    .cc-body { overflow-x: auto; }
+    .ctbl th, .ctbl td { padding: 6px 8px; font-size: 12px; }
+    .ctbl th:first-child, .ctbl td:first-child { display: none; }
+    /* View 3: narrow sticky column so 6+ heatmap squares fit on screen */
+    .mtbl .st0 { width: 142px; min-width: 142px; max-width: 142px; padding: 5px 7px; border-right: 2px solid #cbd5e1; }
+    .mtbl .st0 .ref-name { font-size: 11.5px; }
+    .mtbl .st1, .mtbl .st2 { position: static; width: 42px; min-width: 42px; border-right: 1px solid #eef2f6; }
+    /* Full-screen Drawer on mobile */
+    .drawer { position: fixed; inset: 0; width: 100%; z-index: 40; border-left: 0; }
+    .dr-close { width: 34px; height: 34px; font-size: 20px; }
+    footer { padding: 6px 12px; font-size: 11px; }
+  }
 </style>
 </head>
 <body>
@@ -187,11 +233,14 @@
   </header>
   <div class="bar">
     <input id="q" type="search" placeholder="Search referee, country, or championship...">
-    <label class="fld">From <input id="fStart" type="date"></label>
-    <details class="dd" id="ddSource"></details>
-    <details class="dd" id="ddGender"></details>
-    <details class="dd" id="ddLevel"></details>
-    <button id="reset" class="btn">Reset</button>
+    <button id="fToggle" type="button" class="btn mob-only">Filters</button>
+    <div class="bar-filters" id="barFilters">
+      <label class="fld">From <input id="fStart" type="date"></label>
+      <details class="dd" id="ddSource"></details>
+      <details class="dd" id="ddGender"></details>
+      <details class="dd" id="ddLevel"></details>
+      <button id="reset" class="btn">Reset</button>
+    </div>
   </div>
   <div class="subbar" id="subbar"></div>
   <div class="workspace">
@@ -259,9 +308,10 @@ const FILTERS = {
   ddLevel:  { label: "Referee Level",  opts: [["IHF","IHF"], ["AHF","AHF"], ["","Unlisted"]] },
 };
 
+const defaultSort = () => ({ refs: { k: "tm", d: -1 }, matrix: { k: "tm", d: -1 } });
 const S = {
   tab: "refs",
-  sort: { refs: { k: "country", d: 1 }, matrix: { k: "country", d: 1 } },
+  sort: defaultSort(),
   selCp: null,
   openComps: new Set(),
   years: { refs: "All", comps: "All", matrix: String(YEARS[0] || "") },
@@ -272,13 +322,18 @@ $("summary").textContent = `${D.couples.filter(c => c.level).length} official co
 $("updated").textContent = D.generated_at ? "Updated: " + D.generated_at.replace("T", " ").replace("Z", " UTC") : "";
 
 function syncDropdowns() {
+  let active = $("fStart").value ? 1 : 0;
   for (const [id, cfg] of Object.entries(FILTERS)) {
     const el = $(id), set = S.f[id];
     const lbl = set.size === cfg.opts.length ? "All" : set.size === 0 ? "None" : cfg.opts.filter(([v]) => set.has(v)).map(([v, t]) => v || t).join(", ");
-    el.classList.toggle("filtered", set.size !== cfg.opts.length);
+    const diff = set.size !== cfg.opts.length;
+    if (diff && el.style.display !== "none") active++;
+    el.classList.toggle("filtered", diff);
     el.querySelector("summary").textContent = `${cfg.label}: ${lbl}`;
     el.querySelectorAll("input").forEach(cb => { cb.checked = set.has(cb.value); });
   }
+  $("fToggle").textContent = active ? `Filters (${active})` : "Filters";
+  $("fToggle").classList.toggle("active", active > 0 || $("barFilters").classList.contains("open"));
 }
 for (const [id, cfg] of Object.entries(FILTERS)) {
   const el = $(id);
@@ -387,10 +442,10 @@ function renderCouples(q) {
       const tipK = k => r[k + "Diff"] ? r.ms.map(m => `${m.name}: ${m[k]}`).join(" · ") : "";
       return `<tr data-cp="${esc(r.id)}" class="${S.selCp === r.id ? "sel" : ""}">
         <td class="ref-cell">${coupleMetaHtml(r)}</td>
-        <td class="dt-cell ${r.lastDate ? "" : "dim"}" title="${esc(r.lastComp)}">${r.lastDate ? r.lastDate.slice(0, 7) : "—"}</td>
-        <td class="num-r" title="${esc(tipK("tc"))}">${r.tc ? `${r.tc}${star(r.tcDiff)}` : '<span class="z">&middot;</span>'}</td>
-        <td class="num-r" title="${esc(tipK("tm"))}">${r.tm ? `${r.tm}${star(r.tmDiff)}` : '<span class="z">&middot;</span>'}</td>
-        <td><div class="pills-wrap">${pills || '<span class="dim" style="font-size:12px">No matches in selected filter</span>'}${rest > 0 ? `<button type="button" class="more-btn">+${rest} more</button>` : ""}</div></td>
+        <td class="dt-cell ${r.lastDate ? "" : "dim"}" data-lbl="Last" title="${esc(r.lastComp)}">${r.lastDate ? r.lastDate.slice(0, 7) : "—"}</td>
+        <td class="num-r" data-lbl="Champs" title="${esc(tipK("tc"))}">${r.tc ? `${r.tc}${star(r.tcDiff)}` : '<span class="z">&middot;</span>'}</td>
+        <td class="num-r" data-lbl="Matches" title="${esc(tipK("tm"))}">${r.tm ? `${r.tm}${star(r.tmDiff)}` : '<span class="z">&middot;</span>'}</td>
+        <td class="pills-td"><div class="pills-wrap">${pills || '<span class="dim" style="font-size:12px">No matches in selected filter</span>'}${rest > 0 ? `<button type="button" class="more-btn">+${rest} more</button>` : ""}</div></td>
       </tr>`;
     }).join("")}</tbody></table>`;
   bindCoupleTable();
@@ -557,19 +612,20 @@ function renderDrawer() {
 function syncTabs() {
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.tab === S.tab));
   $("ddGender").style.display = $("ddLevel").style.display = S.tab === "comps" ? "none" : "";
+  syncDropdowns();
 }
 document.querySelectorAll(".tab").forEach(t => t.onclick = () => { S.tab = t.dataset.tab; syncTabs(); render(); });
+$("fToggle").onclick = () => { $("barFilters").classList.toggle("open"); syncDropdowns(); };
 $("q").addEventListener("input", render);
-$("fStart").addEventListener("change", render);
+$("fStart").addEventListener("change", () => { syncDropdowns(); render(); });
 $("reset").onclick = () => {
   $("q").value = ""; $("fStart").value = "";
   for (const [id, cfg] of Object.entries(FILTERS)) S.f[id] = new Set(cfg.opts.map(o => o[0]));
-  S.sort = { refs: { k: "country", d: 1 }, matrix: { k: "country", d: 1 } };
+  S.sort = defaultSort();
   S.selCp = null; S.years = { refs: "All", comps: "All", matrix: String(YEARS[0] || "") }; S.openComps.clear();
-  syncDropdowns(); syncTabs(); render();
+  syncTabs(); render();
 };
 
-syncDropdowns();
 syncTabs();
 render();
 </script>
