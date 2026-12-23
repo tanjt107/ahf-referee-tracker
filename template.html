@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AHF Referee Championship Matrix</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; background: #f8fafc; }
+  .page { display: flex; flex-direction: column; height: 100vh; }
+  header, .bar, footer { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  header, footer { justify-content: space-between; }
+  footer { border-bottom: 0; border-top: 1px solid #e2e8f0; font-size: 11.5px; color: #64748b; }
+  h1 { margin: 0; font-size: 16px; }
+  .meta, label { font-size: 12px; color: #64748b; }
+  label { display: inline-flex; align-items: center; gap: 6px; }
+  label.chk { cursor: pointer; user-select: none; color: #0f172a; }
+  input[type=date], .btn { height: 29px; border: 1px solid #cbd5e1; border-radius: 7px; padding: 0 9px; font: 12px inherit; background: #fff; color: #0f172a; }
+  .btn { font-weight: 600; cursor: pointer; }
+  .btn:hover { background: #f1f5f9; }
+  .wrap { flex: 1; overflow: auto; background: #fff; }
+  table { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; }
+  th, td { border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 5px 7px; white-space: nowrap; }
+  thead th { position: sticky; top: 0; z-index: 3; background: #f1f5f9; text-align: center; vertical-align: bottom; user-select: none; }
+  thead th[data-sort] { cursor: pointer; }
+  thead th[data-sort]:hover { background: #e2e8f0; }
+  thead tr.row-top th.grp { height: 26px; padding: 3px 6px; vertical-align: middle; font-size: 11.5px; border-bottom: 1px solid #cbd5e1; }
+  thead tr.row-sub th { top: 26px; font-size: 11px; padding: 4px 6px; border-bottom: 2px solid #cbd5e1; }
+  thead tr.row-top th[rowspan] { border-bottom: 2px solid #cbd5e1; }
+  .c-name { position: sticky; left: 0; z-index: 2; width: 205px; min-width: 205px; max-width: 205px; text-align: left; overflow: hidden; text-overflow: ellipsis; }
+  .c-country { position: sticky; left: 205px; z-index: 2; width: 125px; min-width: 125px; max-width: 125px; text-align: left; overflow: hidden; text-overflow: ellipsis; }
+  .c-gen { position: sticky; left: 330px; z-index: 2; width: 54px; min-width: 54px; text-align: center; }
+  .c-lvl { position: sticky; left: 384px; z-index: 2; width: 56px; min-width: 56px; text-align: center; border-right: 2px solid #cbd5e1; }
+  thead .c-name, thead .c-country, thead .c-gen, thead .c-lvl { z-index: 6; }
+  tbody .c-name, tbody .c-country, tbody .c-gen, tbody .c-lvl { background: #fff; }
+  tbody tr:nth-child(even) td { background: #fcfdff; }
+  tbody tr:hover td { background: #f0fdfa !important; }
+  .sum { text-align: center; min-width: 46px; font-variant-numeric: tabular-nums; }
+  .sum-tot { font-weight: 700; background: #f8fafc; }
+  .grp-end { border-right: 2px solid #cbd5e1; }
+  th.comp { min-width: 132px; max-width: 168px; white-space: normal; font-size: 11.5px; line-height: 1.25; border-top: 3px solid transparent; }
+  th.comp.src-IHF { border-top-color: #6366f1; }
+  th.comp.src-AHF { border-top-color: #10b981; }
+  th.comp.src-Trophy { border-top-color: #f97316; }
+  .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; margin-top: 4px; }
+  th.comp small.host { display: block; font-weight: 600; font-size: 10px; color: #475569; margin-top: 3px; }
+  th.comp small.dt { display: block; font-weight: 500; color: #94a3b8; font-size: 9.5px; font-variant-numeric: tabular-nums; margin-top: 1px; }
+  .arrow { font-size: 9.5px; color: #0f766e; margin-left: 2px; }
+  td.val { text-align: center; font-variant-numeric: tabular-nums; }
+  .cell { display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+  .z { color: #cbd5e1; }
+  .n { display: inline-block; min-width: 22px; padding: 1px 6px; border-radius: 5px; font-weight: 700; font-size: 12px; color: #115e59; }
+  .n1 { background: #e6fffa; } .n2 { background: #ccfbf1; } .n3 { background: #99f6e4; } .n4 { background: #5eead4; color: #0f172a; } .n5 { background: #14b8a6; color: #fff; }
+  .tag { display: inline-block; padding: 1px 4px; border-radius: 4px; font-size: 9.5px; font-weight: 700; line-height: 1.2; }
+  .t-F { background: #fef08a; color: #854d0e; border: 1px solid #eab308; }
+  .t-3 { background: #fed7aa; color: #9a3412; border: 1px solid #f97316; }
+  .t-SF { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+  .g-W { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+  .g-M { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+  .g-MW { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+  .l-IHF { background: #e0e7ff; color: #3730a3; border: 1px solid #a5b4fc; }
+  .l-AHF { background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; }
+  .l-Trophy { background: #fff7ed; color: #9a3412; border: 1px solid #fdba74; }
+  .tr-Senior { background: #e2e8f0; color: #1e293b; }
+  .tr-Junior { background: #e0f2fe; color: #075985; }
+  .tr-Youth { background: #ccfbf1; color: #115e59; }
+  .tr-JrYth { background: #cffafe; color: #155e75; }
+  .tr-U16 { background: #fce7f3; color: #9d174d; }
+  th.sum-ihf { color: #3730a3; }
+  th.sum-ahf { color: #065f46; }
+  th.sum-tr { color: #9a3412; }
+  .legend { display: inline-flex; align-items: center; gap: 6px; }
+  .empty { padding: 36px; text-align: center; color: #64748b; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div><h1>AHF Referee Championship Matrix</h1><span class="meta" id="summary"></span></div>
+    <span class="meta" id="updated"></span>
+  </header>
+  <div class="bar">
+    <label>From <input id="fStart" type="date"></label>
+    <label class="chk"><input id="exclTrophy" type="checkbox"> Exclude IHF Trophy</label>
+    <button id="reset" class="btn">Reset</button>
+    <span class="meta" style="margin-left:auto">Click any column header to sort</span>
+  </div>
+  <div class="wrap">
+    <table><thead id="thead"></thead><tbody id="tbody"></tbody></table>
+    <div id="empty" class="empty" style="display:none">No matching records.</div>
+  </div>
+  <footer>
+    <span class="legend">
+      <span class="tag t-F">F</span> Final
+      <span class="tag t-3">3/4</span> 3rd Place
+      <span class="tag t-SF">SF</span> Semi-Final
+      &middot; Source: asianhandball.org &amp; ihf.info (2022+, Indoor, AHF members only)
+    </span>
+    <span id="shown"></span>
+  </footer>
+</div>
+
+<script id="ahf-data" type="application/json">__AHF_DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById("ahf-data").textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const S = { sortKey: "country", sortDir: 1 };
+
+$("summary").textContent = `${D.individuals.length} referees · ${D.competitions.length} championships`;
+$("updated").textContent = D.generated_at ? "Updated: " + D.generated_at.replace("T", " ").replace("Z", " UTC") : "";
+
+function toggleSort(key) {
+  if (S.sortKey === key) S.sortDir *= -1;
+  else { S.sortKey = key; S.sortDir = ["name", "country", "gender", "level"].includes(key) ? 1 : -1; }
+  render();
+}
+
+const arrow = key => S.sortKey === key ? `<span class="arrow">${S.sortDir === 1 ? "▲" : "▼"}</span>` : "";
+const numCell = (n, cls = "") => `<td class="sum ${cls}">${n ? n : '<span class="z">&middot;</span>'}</td>`;
+function fmtDates(s, e) {
+  if (!s && !e) return "";
+  if (!e || s === e) return s || e;
+  return s.slice(0, 4) === e.slice(0, 4) ? `${s} ~ ${e.slice(5)}` : `${s} ~ ${e}`;
+}
+
+function render() {
+  const startDate = $("fStart").value, exclTrophy = $("exclTrophy").checked;
+  const comps = D.competitions.filter(c => {
+    if (startDate && (c.end_date || c.start_date) < startDate) return false;
+    if (exclTrophy && c.source === "IHF Trophy") return false;
+    return true;
+  });
+
+  const rows = [];
+  for (const r of D.individuals) {
+    let tc = 0, tcI = 0, tcA = 0, tcT = 0;
+    let tm = 0, tmI = 0, tmA = 0, tmT = 0;
+    for (const c of comps) {
+      const n = (r.counts[c.key] || {}).all || 0;
+      if (!n) continue;
+      tc++; tm += n;
+      if (c.source === "IHF") { tcI++; tmI += n; }
+      else if (c.source === "AHF") { tcA++; tmA += n; }
+      else { tcT++; tmT += n; }
+    }
+    if (!tm) continue;
+    rows.push({ ...r, tc, tcI, tcA, tcT, tm, tmI, tmA, tmT });
+  }
+
+  const lvlRank = lv => lv === "IHF" ? 0 : lv === "AHF" ? 1 : 2;
+  const valOf = (r, k) => (k in r ? r[k] : (r.counts[k] || {}).all || 0);
+  rows.sort((a, b) => {
+    const k = S.sortKey, d = S.sortDir;
+    if (k === "name" || k === "country") return d * a[k].localeCompare(b[k]) || a.name.localeCompare(b.name);
+    if (k === "gender") return d * (a.gender || "Z").localeCompare(b.gender || "Z") || a.country.localeCompare(b.country) || a.name.localeCompare(b.name);
+    if (k === "level") return d * (lvlRank(a.level) - lvlRank(b.level)) || a.country.localeCompare(b.country) || a.name.localeCompare(b.name);
+    return d * (valOf(a, k) - valOf(b, k)) || b.tm - a.tm || a.name.localeCompare(b.name);
+  });
+
+  $("shown").textContent = `Showing ${rows.length} referees across ${comps.length} championships`;
+
+  $("thead").innerHTML = `
+    <tr class="row-top">
+      <th class="c-name" rowspan="2" data-sort="name">Referee Name${arrow("name")}</th>
+      <th class="c-country" rowspan="2" data-sort="country">Country${arrow("country")}</th>
+      <th class="c-gen" rowspan="2" data-sort="gender">Gender${arrow("gender")}</th>
+      <th class="c-lvl" rowspan="2" data-sort="level">Level${arrow("level")}</th>
+      <th class="grp grp-end" colspan="4">Champs</th>
+      <th class="grp grp-end" colspan="4">Matches</th>
+      ${comps.map(c => {
+        const srcKey = c.source === "IHF Trophy" ? "Trophy" : c.source;
+        const gCode = c.gender === "Women" ? "W" : c.gender === "Men" ? "M" : "M&W";
+        const gCls = c.gender === "Women" ? "g-W" : c.gender === "Men" ? "g-M" : "g-MW";
+        const tCls = c.tier.startsWith("U16") ? "tr-U16" : c.tier === "Jr/Yth" ? "tr-JrYth" : `tr-${c.tier}`;
+        const dt = fmtDates(c.start_date, c.end_date);
+        const tip = `${c.league} (${c.category}) | ${c.host_country}${c.host_city ? " (" + c.host_city + ")" : ""} | ${c.start_date}..${c.end_date}`;
+        return `<th class="comp src-${esc(srcKey)}" rowspan="2" data-sort="${esc(c.key)}" title="${esc(tip)}">${esc(c.name)}${arrow(c.key)}<div class="pills"><span class="tag l-${esc(srcKey)}">${esc(srcKey)}</span><span class="tag ${gCls}">${gCode}</span><span class="tag ${tCls}">${esc(c.tier)}</span></div>${c.host_country ? `<small class="host">${esc(c.host_country)}</small>` : ""}${dt ? `<small class="dt">${esc(dt)}</small>` : ""}</th>`;
+      }).join("")}
+    </tr>
+    <tr class="row-sub">
+      <th class="sum" data-sort="tc">Total${arrow("tc")}</th>
+      <th class="sum sum-ihf" data-sort="tcI">IHF${arrow("tcI")}</th>
+      <th class="sum sum-ahf" data-sort="tcA">AHF${arrow("tcA")}</th>
+      <th class="sum sum-tr grp-end" data-sort="tcT" title="IHF Trophy">Trophy${arrow("tcT")}</th>
+      <th class="sum" data-sort="tm">Total${arrow("tm")}</th>
+      <th class="sum sum-ihf" data-sort="tmI">IHF${arrow("tmI")}</th>
+      <th class="sum sum-ahf" data-sort="tmA">AHF${arrow("tmA")}</th>
+      <th class="sum sum-tr grp-end" data-sort="tmT" title="IHF Trophy">Trophy${arrow("tmT")}</th>
+    </tr>`;
+
+  $("thead").querySelectorAll("th[data-sort]").forEach(th => th.onclick = () => toggleSort(th.dataset.sort));
+
+  $("empty").style.display = rows.length && comps.length ? "none" : "block";
+  $("tbody").innerHTML = rows.map(r => `<tr>
+    <td class="c-name" title="${esc(r.name)}">${esc(r.name)}</td>
+    <td class="c-country">${esc(r.country)}</td>
+    <td class="c-gen">${r.gender ? `<span class="tag g-${esc(r.gender)}">${esc(r.gender)}</span>` : `<span class="z">&middot;</span>`}</td>
+    <td class="c-lvl">${r.level ? `<span class="tag l-${esc(r.level)}">${esc(r.level)}</span>` : `<span class="z">&middot;</span>`}</td>
+    ${numCell(r.tc, "sum-tot")}${numCell(r.tcI)}${numCell(r.tcA)}${numCell(r.tcT, "grp-end")}
+    ${numCell(r.tm, "sum-tot")}${numCell(r.tmI)}${numCell(r.tmA)}${numCell(r.tmT, "grp-end")}
+    ${comps.map(c => {
+      const cell = r.counts[c.key], n = cell?.all || 0;
+      if (!n) return `<td class="val"><span class="z">&middot;</span></td>`;
+      const st = [["F", "F", "Final"], ["3", "3/4", "3rd Place"], ["SF", "SF", "Semi-Final"]].filter(([k]) => cell[k]);
+      const tip = esc(`${r.name} — ${c.name}: ${n} match${n > 1 ? "es" : ""}${st.length ? " (" + st.map(x => x[2]).join(", ") + ")" : ""}`);
+      return `<td class="val" title="${tip}"><span class="cell"><span class="n n${Math.min(n, 5)}">${n}</span>${st.map(([k, txt]) => `<span class="tag t-${k}">${txt}</span>`).join("")}</span></td>`;
+    }).join("")}
+  </tr>`).join("");
+}
+
+$("fStart").addEventListener("change", render);
+$("exclTrophy").addEventListener("change", render);
+$("reset").onclick = () => { $("fStart").value = ""; $("exclTrophy").checked = false; S.sortKey = "country"; S.sortDir = 1; render(); };
+render();
+</script>
+</body>
+</html>

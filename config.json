@@ -1,0 +1,1148 @@
+{
+  "ahf_members": {
+    "Afghanistan": [
+      "afg"
+    ],
+    "Bahrain": [
+      "kingdom of bahrain",
+      "brn",
+      "bhr"
+    ],
+    "Bangladesh": [
+      "ban",
+      "bgd"
+    ],
+    "Bhutan": [
+      "bhu",
+      "btn"
+    ],
+    "Brunei Darussalam": [
+      "brunei",
+      "bru"
+    ],
+    "Cambodia": [
+      "cam",
+      "khm"
+    ],
+    "P. R. China": [
+      "p.r. china",
+      "pr china",
+      "china",
+      "people's republic of china",
+      "chn"
+    ],
+    "Chinese Taipei": [
+      "taipei",
+      "taiwan",
+      "tpe"
+    ],
+    "D. P. R. Korea": [
+      "d.p.r. korea",
+      "dpr korea",
+      "dprk",
+      "north korea",
+      "prk"
+    ],
+    "Hong Kong, China": [
+      "hkg",
+      "hng",
+      "hong kong",
+      "hong kong china",
+      "hong kong-china"
+    ],
+    "India": [
+      "ind"
+    ],
+    "Indonesia": [
+      "ina",
+      "idn"
+    ],
+    "I. R. Iran": [
+      "i.r. iran",
+      "ir iran",
+      "iran",
+      "islamic republic of iran",
+      "iri",
+      "irn"
+    ],
+    "Iraq": [
+      "irq"
+    ],
+    "Japan": [
+      "jpn"
+    ],
+    "Jordan": [
+      "jor"
+    ],
+    "Kazakhstan": [
+      "kaz"
+    ],
+    "Kuwait": [
+      "kuw",
+      "kwt"
+    ],
+    "Kyrgyzstan": [
+      "kyrgyz republic",
+      "kgz"
+    ],
+    "Laos": [
+      "lao",
+      "lao pdr"
+    ],
+    "Lebanon": [
+      "lbn",
+      "lib"
+    ],
+    "Macau, China": [
+      "macao, china",
+      "macau-china",
+      "macao-china",
+      "macau",
+      "macao",
+      "mac"
+    ],
+    "Malaysia": [
+      "mas",
+      "mys"
+    ],
+    "Maldives": [
+      "mdv",
+      "mle"
+    ],
+    "Mongolia": [
+      "mgl",
+      "mng"
+    ],
+    "Myanmar": [
+      "burma",
+      "mya",
+      "mmr"
+    ],
+    "Nepal": [
+      "nep",
+      "npl"
+    ],
+    "Oman": [
+      "oma",
+      "omn"
+    ],
+    "Pakistan": [
+      "pak"
+    ],
+    "Palestine": [
+      "state of palestine",
+      "ple",
+      "pse"
+    ],
+    "Philippines": [
+      "phi",
+      "phl"
+    ],
+    "Qatar": [
+      "qat"
+    ],
+    "Republic of Korea": [
+      "korea",
+      "south korea",
+      "korea republic",
+      "kor"
+    ],
+    "Saudi Arabia": [
+      "kingdom of saudi arabia",
+      "ksa",
+      "sau"
+    ],
+    "Singapore": [
+      "sgp",
+      "sin"
+    ],
+    "Sri Lanka": [
+      "sri",
+      "lka"
+    ],
+    "Syria": [
+      "syrian arab republic",
+      "syr"
+    ],
+    "Tajikistan": [
+      "tjk"
+    ],
+    "Thailand": [
+      "tha"
+    ],
+    "Timor-Leste": [
+      "timor leste",
+      "east timor",
+      "tls"
+    ],
+    "Turkmenistan": [
+      "tkm"
+    ],
+    "United Arab Emirates": [
+      "u.a.e.",
+      "u. a. e.",
+      "uae",
+      "are"
+    ],
+    "Uzbekistan": [
+      "uzb"
+    ],
+    "Vietnam": [
+      "viet nam",
+      "vie",
+      "vnm"
+    ],
+    "Yemen": [
+      "yem"
+    ]
+  },
+  "non_ahf_known": [
+    "alb",
+    "alg",
+    "algeria",
+    "and",
+    "ang",
+    "angola",
+    "ant",
+    "arg",
+    "argentina",
+    "arm",
+    "aru",
+    "asa",
+    "aus",
+    "australia",
+    "austria",
+    "aut",
+    "aze",
+    "bah",
+    "bar",
+    "bdi",
+    "bel",
+    "belarus",
+    "belgium",
+    "ben",
+    "ber",
+    "bfa",
+    "bih",
+    "blr",
+    "blz",
+    "bol",
+    "bosnia and herzegovina",
+    "bot",
+    "bra",
+    "brazil",
+    "bul",
+    "bulgaria",
+    "caf",
+    "can",
+    "canada",
+    "cay",
+    "cgo",
+    "chi",
+    "chile",
+    "civ",
+    "cmr",
+    "cod",
+    "cok",
+    "col",
+    "com",
+    "cpv",
+    "crc",
+    "cro",
+    "croatia",
+    "cub",
+    "cuba",
+    "cur",
+    "cyp",
+    "cyprus",
+    "cze",
+    "czech republic",
+    "czechia",
+    "den",
+    "denmark",
+    "dji",
+    "dma",
+    "dom",
+    "ecu",
+    "egy",
+    "egypt",
+    "eri",
+    "esa",
+    "esp",
+    "est",
+    "estonia",
+    "eth",
+    "far",
+    "faroe islands",
+    "fij",
+    "fin",
+    "finland",
+    "fra",
+    "france",
+    "fsm",
+    "fyr",
+    "gab",
+    "gam",
+    "gbr",
+    "gbs",
+    "geo",
+    "georgia",
+    "ger",
+    "germany",
+    "gha",
+    "gib",
+    "gnq",
+    "gre",
+    "great britain",
+    "greece",
+    "grl",
+    "grn",
+    "gua",
+    "gui",
+    "gum",
+    "guy",
+    "hai",
+    "hon",
+    "hun",
+    "hungary",
+    "iceland",
+    "ireland",
+    "irl",
+    "isl",
+    "isr",
+    "israel",
+    "isv",
+    "ita",
+    "italy",
+    "ivb",
+    "jam",
+    "ken",
+    "kir",
+    "kos",
+    "kosovo",
+    "lat",
+    "latvia",
+    "lba",
+    "lbr",
+    "lca",
+    "les",
+    "lie",
+    "lithuania",
+    "ltu",
+    "lux",
+    "luxembourg",
+    "macedonia",
+    "mad",
+    "mar",
+    "mda",
+    "mex",
+    "mexico",
+    "mhl",
+    "mkd",
+    "mli",
+    "mlt",
+    "mne",
+    "moldova",
+    "mon",
+    "montenegro",
+    "morocco",
+    "moz",
+    "mri",
+    "mtn",
+    "mwi",
+    "nam",
+    "nca",
+    "ncl",
+    "ned",
+    "netherlands",
+    "new zealand",
+    "ngr",
+    "nig",
+    "nigeria",
+    "nor",
+    "north macedonia",
+    "norway",
+    "nru",
+    "nzl",
+    "pan",
+    "par",
+    "per",
+    "plw",
+    "png",
+    "pol",
+    "poland",
+    "por",
+    "portugal",
+    "pur",
+    "romania",
+    "rou",
+    "rsa",
+    "rus",
+    "russia",
+    "rwa",
+    "sam",
+    "sen",
+    "senegal",
+    "serbia",
+    "sey",
+    "skn",
+    "sle",
+    "slo",
+    "slovakia",
+    "slovenia",
+    "smr",
+    "sol",
+    "som",
+    "south africa",
+    "spain",
+    "srb",
+    "ssd",
+    "stp",
+    "sud",
+    "sui",
+    "sur",
+    "svk",
+    "swe",
+    "sweden",
+    "switzerland",
+    "swz",
+    "tah",
+    "tan",
+    "tcd",
+    "tga",
+    "tgo",
+    "tri",
+    "tun",
+    "tunisia",
+    "tur",
+    "turkey",
+    "turkiye",
+    "tuv",
+    "türkiye",
+    "uga",
+    "ukr",
+    "ukraine",
+    "united kingdom",
+    "united states",
+    "uru",
+    "usa",
+    "van",
+    "ven",
+    "vin",
+    "zam",
+    "zim"
+  ],
+  "aliases": {
+    "Al Saqer Mohammed Jassim": "Mohammed Al-Sager",
+    "Al Shehi Omar": "Omer Said Al-Shahi",
+    "Alsaqer Mohammed J.": "Mohammed Al-Sager",
+    "Alsaqer Mohammed Jassim": "Mohammed Al-Sager",
+    "Alsuqufi Ali M.": "Ali Mohammed Al-Sugufi",
+    "Cha Chang Hwan": "Cha Chang-hwan",
+    "Marhoon Sameer": "Samir Ali Marhoon"
+  },
+  "exclude_keywords": [
+    "beach"
+  ],
+  "league_short_names": {
+    "asian-mens-handball-championship": "Men's Asian Champ",
+    "asian-womens-handball-championship": "Women's Asian Champ",
+    "asian-mens-junior-handball-championship": "Men's Junior Champ",
+    "asian-womens-junior-handball-championship": "Women's Junior Champ",
+    "asian-mens-youth-handball-championship": "Men's Youth Champ",
+    "asian-womens-youth-handball-championship": "Women's Youth Champ",
+    "asian-mens-u-17-handball-championship": "Men's U-17 Champ",
+    "asian-womens-u-16-handball-championship": "Women's U-16 Champ",
+    "asian-mens-club-league-handball-championship": "Men's Club League",
+    "asian-womens-club-league-handball-championship": "Women's Club League",
+    "asian-games-mens-handball": "Asian Games (Men)",
+    "asian-games-womens-handball": "Asian Games (Women)",
+    "asian-youth-games-mens-handball": "Asian Youth Games (Men)",
+    "asian-youth-games-womens-handball": "Asian Youth Games (Women)",
+    "asian-mens-handball-qualification-for-olympic-games": "Men's Olympic Qual.",
+    "asian-womens-handball-qualification-for-olympic-games": "Women's Olympic Qual.",
+    "ahf-womens-president-cup": "Women's President Cup",
+    "gulf-cooperation-council-games-mens-handball": "GCC Games (Men)",
+    "gcc-youth-games-mens-handball": "GCC Youth Games (Men)",
+    "southeast-asian-games-mens-handball": "SEA Games (Men)",
+    "southeast-asian-games-womens-handball": "SEA Games (Women)"
+  },
+  "referees": {
+    "Ahmed Mohamed Ali": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Bahrain"
+    },
+    "Ali Al-Shamrookh": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Bahrain"
+    },
+    "Hasan Ahmed": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Bahrain"
+    },
+    "Hawra Al-Mudhaweb": {
+      "gender": "W",
+      "level": "AHF",
+      "country": "Bahrain"
+    },
+    "Hussain Saeed Al-Mawt": {
+      "gender": "M",
+      "level": "IHF",
+      "country": "Bahrain"
+    },
+    "Maitham Al-Aradi": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Bahrain"
+    },
+    "Mohamed Qamber": {
+      "gender": "M",
+      "level": "",
+      "country": "Bahrain"
+    },
+    "Mohammed Jawad": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Bahrain"
+    },
+    "Muammar Al-Watani": {
+      "gender": "M",
+      "level": "",
+      "country": "Bahrain"
+    },
+    "Samir Ali Marhoon": {
+      "gender": "M",
+      "level": "IHF",
+      "country": "Bahrain"
+    },
+    "Sayed Ali Ebrahim": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Bahrain"
+    },
+    "Zainab Thabet": {
+      "gender": "W",
+      "level": "AHF",
+      "country": "Bahrain"
+    },
+    "Tsao Shao-Hua": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Chinese Taipei"
+    },
+    "Yeh Han-Lin": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Chinese Taipei"
+    },
+    "Lau Ho Kwan": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Hong Kong, China"
+    },
+    "Tan Jamie Timothy": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Hong Kong, China"
+    },
+    "Ahmad Gheisarian": {
+      "gender": "M",
+      "level": "IHF",
+      "country": "I. R. Iran"
+    },
+    "Amir Gheisarian": {
+      "gender": "M",
+      "level": "IHF",
+      "country": "I. R. Iran"
+    },
+    "Atefeh Mozafarivanani": {
+      "gender": "W",
+      "level": "AHF",
+      "country": "I. R. Iran"
+    },
+    "Farnaz Mazaheri": {
+      "gender": "W",
+      "level": "AHF",
+      "country": "I. R. Iran"
+    },
+    "Javad Yazdanian Najafabadi": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "I. R. Iran"
+    },
+    "Marzieh Ghofli": {
+      "gender": "W",
+      "level": "AHF",
+      "country": "I. R. Iran"
+    },
+    "Mehdi Tawakoli Ataabadi": {
+      "gender": "M",
+      "level": "",
+      "country": "I. R. Iran"
+    },
+    "Mohamadamein Rezaei": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "I. R. Iran"
+    },
+    "Motahareh Najdsamiei": {
+      "gender": "W",
+      "level": "AHF",
+      "country": "I. R. Iran"
+    },
+    "Mozhgan Hassanzadeh": {
+      "gender": "W",
+      "level": "AHF",
+      "country": "I. R. Iran"
+    },
+    "Saeed Valadkhanian": {
+      "gender": "M",
+      "level": "",
+      "country": "I. R. Iran"
+    },
+    "Zahra Esmaeilkhah Dahka": {
+      "gender": "W",
+      "level": "AHF",
+      "country": "I. R. Iran"
+    },
+    "Bilal Ibrahim Hashim Al-Ani": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Iraq"
+    },
+    "Dr. Khalid Shakir Hussein": {
+      "gender": "M",
+      "level": "",
+      "country": "Iraq"
+    },
+    "Fadhil Kadhim Imran": {
+      "gender": "M",
+      "level": "",
+      "country": "Iraq"
+    },
+    "Osamah Sami Jasim": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Iraq"
+    },
+    "Hideki Furukawa": {
+      "gender": "M",
+      "level": "IHF",
+      "country": "Japan"
+    },
+    "Ken Usui": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Japan"
+    },
+    "Kiyoshi Hizaki": {
+      "gender": "M",
+      "level": "",
+      "country": "Japan"
+    },
+    "Kosuke Tanaka": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Japan"
+    },
+    "Norinaga Kawai": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Japan"
+    },
+    "Ryusei Yokota": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Japan"
+    },
+    "Tetsuro Murata": {
+      "gender": "M",
+      "level": "IHF",
+      "country": "Japan"
+    },
+    "Tomokazu Ikebuchi": {
+      "gender": "M",
+      "level": "",
+      "country": "Japan"
+    },
+    "Akram Al-Zayyat": {
+      "gender": "M",
+      "level": "IHF",
+      "country": "Jordan"
+    },
+    "Alaa Al-Deen Al-Thoahreh": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Jordan"
+    },
+    "Dawood Al-Rawashdeh": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Jordan"
+    },
+    "Gana Mamoon Obeidat": {
+      "gender": "W",
+      "level": "AHF",
+      "country": "Jordan"
+    },
+    "Hebatallah Talal Qasqas": {
+      "gender": "W",
+      "level": "AHF",
+      "country": "Jordan"
+    },
+    "Khaled Hamdan": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Jordan"
+    },
+    "Mohammad Al-Ramadena": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Jordan"
+    },
+    "Mohammed Basem Al-Rashed": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Jordan"
+    },
+    "Mohammed Jamal Abo Asi": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Jordan"
+    },
+    "Yaser Eial Awwad": {
+      "gender": "M",
+      "level": "IHF",
+      "country": "Jordan"
+    },
+    "Abdulrahman Mohsen": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Kuwait"
+    },
+    "Dalal Al-Naseem": {
+      "gender": "W",
+      "level": "IHF",
+      "country": "Kuwait"
+    },
+    "Hamad Faisal Faraj": {
+      "gender": "M",
+      "level": "",
+      "country": "Kuwait"
+    },
+    "Husain Taqi": {
+      "gender": "M",
+      "level": "",
+      "country": "Kuwait"
+    },
+    "Hussain Ashkanani": {
+      "gender": "M",
+      "level": "",
+      "country": "Kuwait"
+    },
+    "Maali Nawaf Al-Enezi": {
+      "gender": "W",
+      "level": "IHF",
+      "country": "Kuwait"
+    },
+    "Yousef Al-Qabandi": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Kuwait"
+    },
+    "Rafaahaa Ibrahim": {
+      "gender": "W",
+      "level": "AHF",
+      "country": "Maldives"
+    },
+    "Shizna Rasheed": {
+      "gender": "W",
+      "level": "AHF",
+      "country": "Maldives"
+    },
+    "Al-Zahraa Al-Maashari": {
+      "gender": "W",
+      "level": "AHF",
+      "country": "Oman"
+    },
+    "Hisham Saif Al-Dughaishi": {
+      "gender": "M",
+      "level": "",
+      "country": "Oman"
+    },
+    "Hussain Ali Al-Hasani": {
+      "gender": "M",
+      "level": "",
+      "country": "Oman"
+    },
+    "Khamis Al-Wahibi": {
+      "gender": "M",
+      "level": "IHF",
+      "country": "Oman"
+    },
+    "Lamya Khamis Al-Saadi": {
+      "gender": "W",
+      "level": "AHF",
+      "country": "Oman"
+    },
+    "Muatasam Al-Dughaishi": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Oman"
+    },
+    "Muntasar Al-Dughaishi": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Oman"
+    },
+    "Omer Said Al-Shahi": {
+      "gender": "M",
+      "level": "IHF",
+      "country": "Oman"
+    },
+    "Salim Saif Al-Siyabi": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Oman"
+    },
+    "Sultan Saif Al-Siyabi": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Oman"
+    },
+    "Chaofan Ren": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "P. R. China"
+    },
+    "Cheng Yufeng": {
+      "gender": "M",
+      "level": "IHF",
+      "country": "P. R. China"
+    },
+    "Jintian Shi": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "P. R. China"
+    },
+    "Kang Xi": {
+      "gender": "M",
+      "level": "",
+      "country": "P. R. China"
+    },
+    "Li Jiawei": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "P. R. China"
+    },
+    "Li Qi": {
+      "gender": "W",
+      "level": "AHF",
+      "country": "P. R. China"
+    },
+    "Liu Yu": {
+      "gender": "M",
+      "level": "",
+      "country": "P. R. China"
+    },
+    "Lu Yishan": {
+      "gender": "W",
+      "level": "AHF",
+      "country": "P. R. China"
+    },
+    "Wang Yuyang": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "P. R. China"
+    },
+    "Wu Hao": {
+      "gender": "M",
+      "level": "",
+      "country": "P. R. China"
+    },
+    "Xu Xiang": {
+      "gender": "M",
+      "level": "",
+      "country": "P. R. China"
+    },
+    "Zhou Yunlei": {
+      "gender": "M",
+      "level": "IHF",
+      "country": "P. R. China"
+    },
+    "Ali Al-Yafei": {
+      "gender": "M",
+      "level": "",
+      "country": "Qatar"
+    },
+    "Khaled Essa Al-Shaib": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Qatar"
+    },
+    "Khalid Al-Hail": {
+      "gender": "M",
+      "level": "",
+      "country": "Qatar"
+    },
+    "Mahboob Saeed Al-Naemi": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Qatar"
+    },
+    "Cha Chang-hwan": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Republic of Korea"
+    },
+    "Jongeun Lee": {
+      "country": "Republic of Korea",
+      "gender": "W",
+      "level": "AHF"
+    },
+    "Kim Do-yong": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Republic of Korea"
+    },
+    "Koo Bon-ok": {
+      "gender": "M",
+      "level": "",
+      "country": "Republic of Korea"
+    },
+    "Kwon Jin-su": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Republic of Korea"
+    },
+    "Lee Eun-ha": {
+      "gender": "W",
+      "level": "IHF",
+      "country": "Republic of Korea"
+    },
+    "Lee Ga-eul": {
+      "gender": "W",
+      "level": "IHF",
+      "country": "Republic of Korea"
+    },
+    "Lee Se-ok": {
+      "gender": "M",
+      "level": "",
+      "country": "Republic of Korea"
+    },
+    "Pak Hyun-jin": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Republic of Korea"
+    },
+    "Soyoul Kim": {
+      "country": "Republic of Korea",
+      "gender": "W",
+      "level": "AHF"
+    },
+    "Ali Mohammed Al-Sugufi": {
+      "gender": "M",
+      "level": "IHF",
+      "country": "Saudi Arabia"
+    },
+    "Hassan Hussain Hamzah": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Saudi Arabia"
+    },
+    "Israa Sadiq Al-Ghafli": {
+      "gender": "W",
+      "level": "AHF",
+      "country": "Saudi Arabia"
+    },
+    "Jassim Al-Humod": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Saudi Arabia"
+    },
+    "Jenan Hassan Al-Ibrahim": {
+      "gender": "W",
+      "level": "AHF",
+      "country": "Saudi Arabia"
+    },
+    "Meshari Saleh Al-Hawil": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Saudi Arabia"
+    },
+    "Mohammed Al-Sager": {
+      "gender": "M",
+      "level": "IHF",
+      "country": "Saudi Arabia"
+    },
+    "Turki Al-Turki": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Saudi Arabia"
+    },
+    "Abeer Sallat": {
+      "gender": "W",
+      "level": "AHF",
+      "country": "Syria"
+    },
+    "Ranim Rostom": {
+      "gender": "W",
+      "level": "AHF",
+      "country": "Syria"
+    },
+    "Jedsadapa Jullawong": {
+      "gender": "W",
+      "level": "AHF",
+      "country": "Thailand"
+    },
+    "Jedsadaporn Jullawong": {
+      "gender": "W",
+      "level": "AHF",
+      "country": "Thailand"
+    },
+    "Kasidit Noochan": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Thailand"
+    },
+    "Teerapat Suansiri": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Thailand"
+    },
+    "Ali Al-Ameeri": {
+      "gender": "M",
+      "level": "",
+      "country": "United Arab Emirates"
+    },
+    "Ismail Mohammad": {
+      "gender": "M",
+      "level": "",
+      "country": "United Arab Emirates"
+    },
+    "Arobiddn Imonboev": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Uzbekistan"
+    },
+    "Khasan Akhmedov": {
+      "gender": "M",
+      "level": "AHF",
+      "country": "Uzbekistan"
+    },
+    "Khasan Ismoilov": {
+      "gender": "M",
+      "level": "IHF",
+      "country": "Uzbekistan"
+    },
+    "Khumoyiddin Namozov": {
+      "country": "Uzbekistan",
+      "gender": "M",
+      "level": "AHF"
+    },
+    "Khusan Ismoilov": {
+      "gender": "M",
+      "level": "IHF",
+      "country": "Uzbekistan"
+    },
+    "Madina Ergasheva": {
+      "country": "Uzbekistan",
+      "gender": "W",
+      "level": "AHF"
+    },
+    "Mirjalol Abdukarimov": {
+      "country": "Uzbekistan",
+      "gender": "M",
+      "level": "AHF"
+    },
+    "Mukhlisakhon Abdumalikova": {
+      "country": "Uzbekistan",
+      "gender": "W",
+      "level": "AHF"
+    },
+    "Sevara Razakbergenova": {
+      "gender": "W",
+      "level": "AHF",
+      "country": "Uzbekistan"
+    },
+    "Shakhzobdek Shavkatov": {
+      "country": "Uzbekistan",
+      "gender": "M",
+      "level": "AHF"
+    },
+    "Shokhrukh Shamsiev": {
+      "country": "Uzbekistan",
+      "gender": "M",
+      "level": "AHF"
+    },
+    "Zakhro Allayarova": {
+      "gender": "W",
+      "level": "AHF",
+      "country": "Uzbekistan"
+    }
+  },
+  "host_overrides": {
+    "29th ihf mens world championship 2025": "CRO / DEN / NOR",
+    "denmarknorwaysweden": "DEN / NOR / SWE",
+    "polandsweden": "POL / SWE",
+    "germanygreece": "GER / GRE",
+    "ger ned": "GER / NED"
+  },
+  "host_cities": {
+    "almaty": "Kazakhstan",
+    "amman": "Jordan",
+    "anhui": "China",
+    "chuzhou": "China",
+    "hangzhou": "China",
+    "jinzhong": "China",
+    "jinggangshan campus": "China",
+    "kasugai": "Japan",
+    "inazawa": "Japan",
+    "hiroshima": "Japan",
+    "sabah al-salem": "Kuwait",
+    "al-daiya": "Kuwait",
+    "manama": "Bahrain",
+    "isa town": "Bahrain",
+    "tashkent": "Uzbekistan",
+    "new delhi": "India",
+    "noida": "India",
+    "hyderabad": "India",
+    "doha": "Qatar",
+    "tsim sha tsui": "Hong Kong, China",
+    "hong kong": "Hong Kong, China",
+    "isfahan": "Iran",
+    "incheon": "Korea",
+    "seoul": "Korea",
+    "sharjah": "UAE",
+    "dammam": "Saudi Arabia",
+    "cairo": "Egypt",
+    "new capital": "Egypt",
+    "agadir": "Morocco",
+    "casablanca": "Morocco",
+    "craiova": "Romania",
+    "katowice": "Poland",
+    "gdansk": "Poland",
+    "skopje": "North Macedonia",
+    "debrecen": "Hungary",
+    "koprivnica": "Croatia",
+    "athens": "Greece",
+    "varna": "Bulgaria",
+    "celje": "Slovenia",
+    "chonburi": "Thailand",
+    "dhaka": "Bangladesh",
+    "bắc ninh": "Vietnam",
+    "bac ninh": "Vietnam",
+    "faisalabad": "Pakistan",
+    "veliko tarnovo": "Bulgaria",
+    "san jose": "Costa Rica",
+    "wellington": "New Zealand",
+    "auckland": "New Zealand",
+    "sydney": "Australia",
+    "melbourne": "Australia",
+    "suva": "Fiji",
+    "noumea": "New Caledonia"
+  }
+}
